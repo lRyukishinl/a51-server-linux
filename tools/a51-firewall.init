@@ -1,0 +1,16 @@
+#!/sbin/openrc-run
+description="A51 LAN-only host firewall (legacy xtables)"
+depend() {
+    need localmount
+    before networkmanager dropbear docker
+}
+start() {
+    ebegin "Installing local host firewall rules"
+    /usr/local/sbin/a51-firewall start
+    eend $?
+}
+stop() {
+    ebegin "Removing local host firewall rules"
+    /usr/local/sbin/a51-firewall stop
+    eend $?
+}

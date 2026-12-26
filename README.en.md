@@ -1,0 +1,53 @@
+# A51 Server Linux
+
+[Português](README.md) · [Installation & usage guide (Portuguese)](docs/quick-start.md) · [Native build notes](docs/build-native.md)
+
+**Give a retired Samsung Galaxy A51 a second life as a native ARM64 Linux home server.** Experimental v0.1.0-alpha, tested on only the SM-A515F (Galaxy A51 4G, Exynos 9611, 4 GB/128 GB). Built on postmarketOS/Nura, Alpine Linux and OpenRC, with a lightweight Go framebuffer dashboard.
+
+![Monitor dashboard (sample data)](docs/screenshots/monitor.png)
+
+## Features
+
+- Native ARM64 Linux, no Android running in the background.
+- SSH over USB and Wi-Fi; LAN firewall and always-on server configuration.
+- Optional Docker/Compose and PostgreSQL, validated with synthetic workloads.
+- Four landscape dashboard modes: monitor, full-screen clock, network and health. CPU/RAM history, disk, network, SSH, temperatures, battery, uptime and zRAM.
+- Touch controls, 180° rotation, brightness, persistent settings, confirmed shutdown/reboot.
+- Automatic display sleep on external power loss, temporary 30-second battery preview, restore the previous display preference when power returns.
+- Optional 80% battery charge limit, depending on the device driver.
+- Incremental framebuffer refresh, cached clock digits and automatic recovery if the boot console overwrites the HUD.
+
+| Clock | Health |
+|---|---|
+| ![Clock](docs/screenshots/clock.png) | ![Health](docs/screenshots/health.png) |
+
+## Real device measurements (December 26, 2026)
+
+| Test | Observed |
+|---|---:|
+| OS usable RAM / idle Linux RAM | 3.49 GiB / 382 MiB |
+| Root filesystem available | 101.8 GiB |
+| Reboot to Wi-Fi SSH | 44 s |
+| HUD awake / sleep resident memory | 17.5 / 6.3 MiB |
+| Total system CPU awake / sleep | 0.56% / 0.28% |
+| Clock dashboard (66 s sample) | 0.49% total CPU |
+| PostgreSQL synthetic benchmark | 4,388.65 TPS, zero failures, 1.823 ms mean |
+| Display sleep after unplugging | approximately 5 s, physical test |
+| Battery preview using Power | 30 s, physical test |
+| Go unit tests on real A51 | 14 passed |
+
+Measurements were taken during progressive HUD optimizations at rest, using one device; not guaranteed capacity or production load. PostgreSQL test was a disposable isolated 100,000-row, 8-client, read-only pgbench. See [full results](docs/server-readiness.md).
+
+## Possible workloads
+
+Lightweight local websites and APIs, PostgreSQL or SQLite, home automation, DNS, private Git and file services, monitoring, bots and small game backends. Only SSH, a lab HTTP container and synthetic PostgreSQL have been validated; the other workloads require compatibility and load tests. See [full feature and use case list (Portuguese)](docs/features.md).
+
+## Getting started
+
+Read the [native build notes](docs/build-native.md) first; follow the [usage guide](docs/quick-start.md) for setup, SSH, Wi-Fi, the dashboard and optional container tests. The documentation is primarily Portuguese.
+
+This repository distributes **source and documentation only**. No proprietary firmware, recovery binaries, installation images or secrets are provided. Bootloader unlocking wipes data and may permanently affect Knox. Do not use this build on other A51 variants.
+
+**Security limitation:** the downstream 4.14 kernel is old and no longer supported upstream. Treat the project as a LAN-only lab prototype. Do not open internet-facing ports or deploy sensitive production data until you have appropriately addressed kernel security, backups, isolation and workload reliability. See [SECURITY.md](SECURITY.md).
+
+Original code/documentation are [MIT](LICENSE), with upstream patch helpers under their respective GPL licenses ([notices](THIRD_PARTY_NOTICES.md)). Thanks to postmarketOS/Nura, Alpine Linux, TWRP, the A51 port contributors, Go, and Open-Meteo.

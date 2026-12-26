@@ -1,0 +1,13 @@
+#!/bin/sh
+# Optional, tested on SM-A515F. No charge/discharge forcing.
+# Install only on a compatible driver. A setting is not proof of battery safety.
+set -eu
+limit=/sys/class/power_supply/battery/batt_full_capacity
+if [ ! -w "$limit" ]; then
+    echo "A51: battery charge limit unsupported" >&2
+    exit 0
+fi
+if [ "$(cat "$limit")" != 80 ]; then
+    echo 80 > "$limit" || : # Some drivers report a short write; verify readback below.
+fi
+[ "$(cat "$limit")" = 80 ] || { echo "A51: charge limit readback mismatch" >&2; exit 1; }

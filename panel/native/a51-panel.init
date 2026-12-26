@@ -1,0 +1,15 @@
+#!/sbin/openrc-run
+description="A51 Server Linux local framebuffer dashboard"
+command="/usr/local/bin/a51-panel"
+command_user="root"
+supervisor="supervise-daemon"
+pidfile="/run/a51-panel.pid"
+respawn_delay=3
+respawn_max=3
+output_log="/var/log/a51-panel.log"
+error_log="/var/log/a51-panel.log"
+
+depend() {
+    need localmount
+    after bootmisc msm-fb-refresher backlight
+}

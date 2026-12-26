@@ -1,0 +1,23 @@
+#!/sbin/openrc-run
+description="Keep dedicated server awake using the downstream kernel wake lock"
+depend() {
+    need localmount
+    after sysfs
+}
+start() {
+    ebegin "Acquiring A51 server wake lock"
+    if [ ! -w /sys/power/wake_lock ]; then
+        eend 1
+        return 1
+    fi
+    printf '%s' a51-server-always-on > /sys/power/wake_lock
+    grep -qw a51-server-always-on /sys/power/wake_lock
+    eend $?
+}
+stop() {
+    ebegin "Releasing A51 server wake lock"
+    if [ -w /sys/power/wake_unlock ]; then
+        printf '%s' a51-server-always-on > /sys/power/wake_unlock
+    fi
+    eend $?
+}

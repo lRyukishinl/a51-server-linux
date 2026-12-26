@@ -1,0 +1,43 @@
+# Never distribute device firmware, packages, recovery images, databases or credentials
+*.apk
+*.img
+*.tar
+*.tar.gz
+*.zip
+*.tar.md5
+*.bin
+*.hcf
+mx
+*.log
+*.dpapi
+*.key
+*.pem
+.env*
+private/
+firmware/
+stock/
+build/
+.cache/
+pmos-a51-work/
+secrets/
+
+# Local compiled panel and test artifacts
+/panel/native/a51-panel*arm64*
+/panel/native/*.test
+/panel/native/*.png
+__pycache__/
+*.pit
+*.exe
+
+# Private recovery archives and local runtime credentials/configuration
+*.gpg
+*.sql
+*.sqlite*
+*.backup
+.ssh/
+state.json
+weather.json
+config.json
+*known_hosts*
+*authorized_keys*
+*passphrase*

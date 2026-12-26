@@ -14,12 +14,14 @@ Photographs taken by the project maintainer on December 26, 2026, shown without 
 
 The dashboard renderings below use sample data.
 
+**Headless Linux:** there is no conventional desktop environment, X11, Wayland or Android interface. Administration is via console/SSH. The only visual interface supplied by this project is an **optional framebuffer monitoring HUD**. Linux and the server workloads run independently of the HUD; it does not need to be installed or started.
+
 ## Features
 
 - Native ARM64 Linux, no Android running in the background.
 - SSH over USB and Wi-Fi; LAN firewall and always-on server configuration.
 - Optional Docker/Compose and PostgreSQL, validated with synthetic workloads.
-- Four landscape dashboard modes: monitor, full-screen clock, network and health. CPU/RAM history, disk, network, SSH, temperatures, battery, uptime and zRAM.
+- Optional HUD with four landscape dashboard modes: monitor, full-screen clock, network and health. CPU/RAM history, disk, network, SSH, temperatures, battery, uptime and zRAM.
 - Touch controls, 180° rotation, brightness, persistent settings, confirmed shutdown/reboot.
 - Automatic display sleep on external power loss, temporary 30-second battery preview, restore the previous display preference when power returns.
 - Optional 80% battery charge limit, depending on the device driver.

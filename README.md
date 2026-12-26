@@ -14,6 +14,8 @@
 
 ## O projeto
 
+**Sistema headless por padrão:** não existe ambiente gráfico tradicional (desktop, X11, Wayland ou interface Android). O acesso e a administração são por console/SSH. A única interface visual fornecida pelo projeto é o **HUD de monitoramento opcional**, desenhado diretamente no framebuffer. O Linux e os serviços funcionam normalmente sem instalar ou iniciar o HUD.
+
 O A51 Server Linux é um projeto experimental para transformar um telefone desativado em uma máquina dedicada à hospedagem de serviços, automação e desenvolvimento conforme a necessidade de cada usuário. Ele utiliza o port downstream do postmarketOS/Nura (Alpine Linux) para o Galaxy A51 4G, com um painel de monitoramento nativo em Go, sem Android em execução, desktop completo, X11 ou Wayland.
 
 > **Atenção:** versão alfa, validada em um **Galaxy A51 4G SM-A515F**, Exynos 9611, 4 GB de RAM e 128 GB. Não se aplica ao A51 5G ou a outros aparelhos. O kernel downstream 4.14.113 está fora do suporte upstream. As métricas foram obtidas em rede local; a escolha da forma de hospedagem e dos serviços é do usuário. Para ambientes externos, recomendamos avaliar a segurança do kernel, isolamento de rede e backups.
@@ -30,7 +32,7 @@ As renderizações dos quatro modos mais abaixo usam dados de exemplo, para faci
 
 - **Linux nativo:** inicialização direta no Linux ARM64, sem Android em segundo plano.
 - **Servidor local:** SSH via USB e Wi-Fi, firewall IPv4/IPv6 e serviço de permanência ativa; Docker, Compose e PostgreSQL opcionais.
-- **HUD leve:** interface horizontal renderizada diretamente no framebuffer, quatro painéis, gráficos de CPU/RAM e RX/TX.
+- **HUD leve e opcional:** interface horizontal renderizada diretamente no framebuffer, quatro painéis, gráficos de CPU/RAM e RX/TX.
 - **Monitoramento:** RAM disponível, disco, IP, tráfego, uptime, temperatura da CPU e da bateria, carga, SSH e zRAM.
 - **Relógio de mesa:** hora, data, previsão da cidade configurável e resumo do sistema; sem GPS.
 - **Controle local:** brilho, giro de 180°, quatro painéis, reiniciar/desligar com confirmação, preferências persistentes.
@@ -115,6 +117,15 @@ sudo install -Dm755 a51-panel.init /etc/init.d/a51-panel
 sudo rc-service a51-panel start
 sudo rc-update add a51-panel default
 ```
+
+Para um servidor completamente sem HUD, não é necessário instalar o painel. Se já estiver instalado, desative apenas o serviço (o Linux e os serviços continuam ativos):
+
+```sh
+sudo rc-service a51-panel stop
+sudo rc-update del a51-panel default
+```
+
+Também é possível manter a função de despertar pelo botão Power usando o modo econômico, que interrompe a renderização e apaga a tela.
 
 Para configurar a cidade e o fuso (opcional):
 

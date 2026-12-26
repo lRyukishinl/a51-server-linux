@@ -4,7 +4,9 @@
 
 O A51 Server Linux reutiliza um Galaxy A51 4G SM-A515F como computador de baixo consumo para os serviços escolhidos pelo usuário. O sistema é Linux ARM64 nativo, sem a interface Android nem um desktop completo. O projeto fornece o painel, scripts e instruções para construir e configurar o port upstream. O telefone não é entregue com uma ROM pronta: cada usuário constrói a própria imagem com seus componentes.
 
-## Painel integrado (HUD)
+## Painel de monitoramento opcional (HUD)
+
+A instalação base do Linux funciona por console/SSH, sem desktop gráfico. O HUD é um serviço visual independente e opcional; pode ser desativado ou nem ser instalado sem interromper os serviços do servidor.
 
 | Recurso | O que mostra ou faz |
 |---|---|

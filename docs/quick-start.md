@@ -47,7 +47,19 @@ Escolha 5 GHz se houver sinal estável. O parâmetro `--ask` permite inserir a s
 
 Configure o firewall conforme [Preparação do servidor](server-readiness.md). Para acesso externo, recomendamos um túnel autenticado, mantendo o banco de dados restrito e avaliando o isolamento de rede. Um serviço publicado do Docker pode passar por regras de encaminhamento; bind em loopback e regras específicas precisam ser conferidos.
 
-## 4. Instalação do painel
+## 4. Instalação opcional do painel
+
+O A51 Server Linux não depende de interface gráfica. Se quiser operar apenas por SSH/console, pule esta etapa.
+
+Se instalou o HUD e quiser deixar o servidor sem ele:
+
+```sh
+sudo rc-service a51-panel stop
+sudo rc-update del a51-panel default
+```
+
+Isso desativa o HUD, não o restante do servidor. Para manter o botão Power disponível e liberar o máximo de recursos sem parar o serviço, use o modo econômico.
+
 
 No PC Linux ARM64/em ambiente de compilação cruzada com Go 1.27.5:
 

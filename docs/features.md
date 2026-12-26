@@ -2,7 +2,7 @@
 
 ## O que o projeto entrega
 
-O A51 Server Linux reutiliza um Galaxy A51 4G SM-A515F como computador de baixo consumo para uma rede local. O sistema é Linux ARM64 nativo, sem a interface Android nem um desktop completo. O projeto fornece o painel, scripts e instruções para construir e configurar o port upstream. O telefone não é entregue com uma ROM pronta: cada usuário constrói a própria imagem com seus componentes.
+O A51 Server Linux reutiliza um Galaxy A51 4G SM-A515F como computador de baixo consumo para os serviços escolhidos pelo usuário. O sistema é Linux ARM64 nativo, sem a interface Android nem um desktop completo. O projeto fornece o painel, scripts e instruções para construir e configurar o port upstream. O telefone não é entregue com uma ROM pronta: cada usuário constrói a própria imagem com seus componentes.
 
 ## Painel integrado (HUD)
 
@@ -52,6 +52,6 @@ Não execute todos os serviços ao mesmo tempo sem medir RAM, CPU, temperatura, 
 
 ## O que não está incluído
 
-O sistema não contém uma central de instalação de todos os servidores acima, serviços públicos, hospedagem garantida, aplicativo Android, ROM pronta, firmware de terceiros ou dados de usuários. O kernel antigo e o estado do dispositivo exigem cautela; use como laboratório em rede privada, faça isolamento antes de qualquer exposição e mantenha backups independentes.
+O sistema não contém uma central de instalação de todos os servidores acima, serviços públicos, hospedagem garantida, aplicativo Android, ROM pronta, firmware de terceiros ou dados de usuários. O kernel antigo e o estado do dispositivo merecem atenção. Os testes foram feitos em rede local; cada pessoa decide como hospedar seus serviços. Para acesso externo, recomendamos isolamento de rede, revisão de segurança e backups independentes.
 
 Veja [tutorial de uso](quick-start.md), [build nativo](build-native.md) e [métricas reais](server-readiness.md).

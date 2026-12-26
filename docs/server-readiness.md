@@ -32,7 +32,7 @@ sudo apk add --simulate iptables iptables-legacy docker docker-cli-compose crun
 sudo apk add iptables iptables-legacy docker docker-cli-compose crun
 ```
 
-O kernel não contém nftables. A versão legacy de iptables/ip6tables tornou possível o firewall host real. Não exponha portas de contêiner a todas as redes: portas publicadas Docker podem passar por FORWARD, portanto use loopback e/ou regras DOCKER-USER próprias do futuro serviço. A proteção aqui é uma base LAN, não certificação para internet pública.
+O kernel não contém nftables. A versão legacy de iptables/ip6tables tornou possível o firewall host real. Portas publicadas Docker podem passar por FORWARD; para implantar os serviços, recomendamos limitar os endereços e usar regras DOCKER-USER apropriadas. O firewall foi validado em LAN; o usuário escolhe como configurar o acesso externo.
 
 ```sh
 sudo install -Dm755 tools/a51-firewall.sh /usr/local/sbin/a51-firewall
@@ -90,7 +90,7 @@ O teste cria um contêiner PostgreSQL **sem rede**, banco temporário com dados 
 
 ## Segurança e recuperação
 
-- SSH via chave, sem senha, sem root remoto e vinculado ao IPv4. Guarde suas chaves privadas fora do Git. Não redirecione portas públicas para um kernel arquivado.
+- SSH via chave, sem senha, sem root remoto e vinculado ao IPv4. Guarde suas chaves privadas fora do Git. Para acesso externo em um kernel arquivado, recomendamos isolamento, túnel e revisão de segurança.
 - Mantenha firmware stock oficial, ZIP privado do sistema, backup criptografado da configuração e chaves separadas. Não publique a imagem com blobs ou credenciais.
 - Núcleo downstream 4.14 e port arquivado: antes de produção, testar workload real, disco, recuperação/restauração, monitoramento e segurança. Sem dados reais até validação.
 - Não reduza agressivamente as reservas de memória do kernel nem execute drop_caches rotineiramente; cache é liberável e ajuda desempenho do banco.

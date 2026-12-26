@@ -48,6 +48,6 @@ Read the [native build notes](docs/build-native.md) first; follow the [usage gui
 
 This repository distributes **source and documentation only**. No proprietary firmware, recovery binaries, installation images or secrets are provided. Bootloader unlocking wipes data and may permanently affect Knox. Do not use this build on other A51 variants.
 
-**Security limitation:** the downstream 4.14 kernel is old and no longer supported upstream. Treat the project as a LAN-only lab prototype. Do not open internet-facing ports or deploy sensitive production data until you have appropriately addressed kernel security, backups, isolation and workload reliability. See [SECURITY.md](SECURITY.md).
+**Security note:** the downstream 4.14 kernel is old and no longer supported upstream. Testing was performed on a local network; users are free to choose their workloads and deployment environment. For external access, consider kernel security, network isolation, firewall rules, authentication, backups and workload reliability. See [SECURITY.md](SECURITY.md).
 
 Original code/documentation are [MIT](LICENSE), with upstream patch helpers under their respective GPL licenses ([notices](THIRD_PARTY_NOTICES.md)). Thanks to postmarketOS/Nura, Alpine Linux, TWRP, the A51 port contributors, Go, and Open-Meteo.

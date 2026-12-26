@@ -45,7 +45,7 @@ ip -4 -brief address
 
 Escolha 5 GHz se houver sinal estável. O parâmetro `--ask` permite inserir a senha sem incluí-la no comando. Teste SSH ao endereço Wi-Fi exibido; depois o cabo USB pode servir apenas para energia. Para rede dedicada, procure isolamento no roteador sem remover o caminho de recuperação via USB.
 
-Configure o firewall LAN conforme [Preparação do servidor](server-readiness.md) antes de usar serviços. Não abra portas de roteador nem exponha o banco de dados. Um serviço publicado do Docker pode passar por regras de encaminhamento; bind em loopback e regras específicas precisam ser conferidos.
+Configure o firewall conforme [Preparação do servidor](server-readiness.md). Para acesso externo, recomendamos um túnel autenticado, mantendo o banco de dados restrito e avaliando o isolamento de rede. Um serviço publicado do Docker pode passar por regras de encaminhamento; bind em loopback e regras específicas precisam ser conferidos.
 
 ## 4. Instalação do painel
 

@@ -12,4 +12,4 @@ Primeira versão experimental, somente código-fonte e documentação. Validada 
 - 14 testes Go passaram no A51, além da verificação física do HUD, boot, alimentação e métricas de laboratório.
 - Código original MIT; avisos de terceiros e licenças upstream dos patch helpers.
 
-**Limitações:** kernel downstream antigo, uso experimental em LAN, um único aparelho validado, não há ROM/firmware distribuído nem certificação para produção.
+**Limitações:** kernel downstream antigo, testes experimentais realizados em LAN, um único aparelho validado, não há ROM/firmware distribuído nem certificação para produção.

@@ -14,9 +14,9 @@
 
 ## O projeto
 
-O A51 Server Linux é um projeto experimental para transformar um telefone desativado em uma máquina dedicada à hospedagem de serviços leves, automação e desenvolvimento em rede local. Ele utiliza o port downstream do postmarketOS/Nura (Alpine Linux) para o Galaxy A51 4G, com um painel de monitoramento nativo em Go, sem Android em execução, desktop completo, X11 ou Wayland.
+O A51 Server Linux é um projeto experimental para transformar um telefone desativado em uma máquina dedicada à hospedagem de serviços, automação e desenvolvimento conforme a necessidade de cada usuário. Ele utiliza o port downstream do postmarketOS/Nura (Alpine Linux) para o Galaxy A51 4G, com um painel de monitoramento nativo em Go, sem Android em execução, desktop completo, X11 ou Wayland.
 
-> **Atenção:** versão alfa, validada em um **Galaxy A51 4G SM-A515F**, Exynos 9611, 4 GB de RAM e 128 GB. Não se aplica ao A51 5G ou a outros aparelhos. O kernel downstream 4.14.113 está fora do suporte upstream; este projeto é para laboratório e rede local, não uma plataforma certificada para produção ou exposição direta à internet.
+> **Atenção:** versão alfa, validada em um **Galaxy A51 4G SM-A515F**, Exynos 9611, 4 GB de RAM e 128 GB. Não se aplica ao A51 5G ou a outros aparelhos. O kernel downstream 4.14.113 está fora do suporte upstream. As métricas foram obtidas em rede local; a escolha da forma de hospedagem e dos serviços é do usuário. Para ambientes externos, recomendamos avaliar a segurança do kernel, isolamento de rede e backups.
 
 ## Funcionalidades
 
@@ -69,14 +69,14 @@ As métricas de consumo foram medidas durante versões progressivamente otimizad
 
 | Categoria | Exemplos |
 |---|---|
-| Sites e APIs | Hospedar aplicações leves de rede local, APIs REST, painéis e backends |
+| Sites e APIs | Hospedar aplicações leves, APIs REST, painéis e backends |
 | Bancos de dados | PostgreSQL ou SQLite, armazenamento de dados de aplicações |
 | Jogos indie | Contas, rankings, saves, inventários e pequenos serviços multiplayer |
 | Automação | Bots, tarefas agendadas, monitoramento de sistemas e integrações |
 | Arquivos | SFTP, sincronização, backups e repositórios privados |
 | Casa inteligente | MQTT, automação residencial ou DNS local, após testes de compatibilidade |
 
-SSH, HTTP de laboratório e PostgreSQL sintético foram validados. Os demais são possibilidades que exigem instalação e testes, não serviços já incluídos. Não foi validado para transcodificação pesada, grandes modelos de IA, jogos 3D exigentes ou produção pública.
+SSH, HTTP de laboratório e PostgreSQL sintético foram validados. Os demais são possibilidades que exigem instalação e testes, não serviços já incluídos. Transcodificação pesada, grandes modelos de IA e jogos 3D exigentes não foram testados.
 
 **Confira todas as funcionalidades, controles e utilidades:** [Guia de funcionalidades](docs/features.md).
 
@@ -86,7 +86,7 @@ SSH, HTTP de laboratório e PostgreSQL sintético foram validados. Os demais sã
 2. **Instale o Linux nativo:** o [guia de build](docs/build-native.md) documenta os commits, ferramentas e correções testados.
 3. **Configure o acesso:** [tutorial de uso](docs/quick-start.md) para USB, SSH, Wi-Fi, painel, clima, energia, verificações e desligamento.
 4. **Prepare o servidor:** [firewall, cgroups e Docker](docs/server-readiness.md), além de um teste sintético do PostgreSQL.
-5. **Antes de qualquer carga real:** mantenha backups, teste a recuperação e isole o dispositivo da rede pessoal. Não abra portas no roteador.
+5. **Ao implantar seus serviços:** mantenha backups, teste a recuperação e avalie o isolamento da rede. Para acesso externo, considere firewall, autenticação e um túnel seguro.
 
 ### Compilar e instalar apenas o HUD (Linux já instalado)
 

@@ -1,7 +1,7 @@
 # Segurança / Security
 
-Este repositório descreve um protótipo experimental para rede privada. O kernel downstream 4.14 e a porta de hardware antiga não oferecem atualização de segurança comparável a um Linux moderno. Não exponha este sistema diretamente à internet nem use dados sensíveis sem uma revisão independente.
+Este repositório descreve um projeto experimental de reaproveitamento de hardware. O kernel downstream 4.14 é antigo e não oferece atualização de segurança comparável a um Linux moderno. Os testes foram realizados em rede local; cada usuário decide seu ambiente de hospedagem. Para serviços acessíveis externamente ou que tratem dados sensíveis, recomendamos revisão de segurança, isolamento e backups.
 
 Se encontrar uma vulnerabilidade, prefira uma notificação privada ao mantenedor (GitHub Security / Report a vulnerability, quando disponível). Nunca inclua senhas, chaves SSH, dumps, IPs privados, dados reais ou firmware nos relatórios públicos. Informe apenas modelo, versão, procedimento reproduzível e impacto. Não teste em dispositivos de terceiros.
 
-This is a LAN-only experimental prototype. Do not expose it directly to the public internet or put sensitive workloads on it without an independent security review. Report security issues privately when possible; remove secrets and identifying information from public reports.
+This is an experimental hardware-reuse project. Users choose their deployment environment; testing was performed on a local network. For externally accessible services or sensitive workloads, consider an independent security review, network isolation and backups. Report security issues privately when possible; remove secrets and identifying information from public reports.

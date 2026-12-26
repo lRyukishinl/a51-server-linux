@@ -19,3 +19,7 @@ The HUD depends on the Go standard library and `golang.org/x/image` / `golang.or
 ## Português
 
 O HUD, os utilitários originais e a documentação original usam MIT. Os dois scripts de patch acima preservam as licenças upstream indicadas. Componentes de terceiros permanecem sob suas próprias licenças, e os blobs proprietários devem ser obtidos do próprio dispositivo. Este projeto não é afiliado à Samsung ou aos projetos upstream.
+
+## Photographs
+
+The photographs in `docs/photos/` were supplied by the project maintainer for public display. The project software and original written documentation are MIT-licensed; the photographs are presented separately as evidence of the working prototype.

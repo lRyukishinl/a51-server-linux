@@ -4,7 +4,15 @@
 
 **Give a retired Samsung Galaxy A51 a second life as a native ARM64 Linux home server.** Experimental v0.1.0-alpha, tested on only the SM-A515F (Galaxy A51 4G, Exynos 9611, 4 GB/128 GB). Built on postmarketOS/Nura, Alpine Linux and OpenRC, with a lightweight Go framebuffer dashboard.
 
-![Monitor dashboard (sample data)](docs/screenshots/monitor.png)
+![Real Galaxy A51 running the monitor dashboard](docs/photos/monitor-real.jpg)
+
+## Real hardware
+
+Photographs taken by the project maintainer on December 26, 2026, shown without visual modification. The monitor and clock photos show instant readings around 0.5% CPU and 387–392 MiB used RAM.
+
+![Real full-screen clock dashboard on the Galaxy A51](docs/photos/clock-real.jpg)
+
+The dashboard renderings below use sample data.
 
 ## Features
 

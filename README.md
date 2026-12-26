@@ -8,7 +8,7 @@
 
 **v0.1.0-alpha** · SM-A515F · Linux nativo · Alpine/Nura · OpenRC · MIT (código original)
 
-![Painel principal do A51 Server Linux](docs/screenshots/monitor.png)
+![Foto real do A51 Server Linux em funcionamento ao lado do PC](docs/photos/monitor-real.jpg)
 
 </div>
 
@@ -17,6 +17,14 @@
 O A51 Server Linux é um projeto experimental para transformar um telefone desativado em uma máquina dedicada à hospedagem de serviços, automação e desenvolvimento conforme a necessidade de cada usuário. Ele utiliza o port downstream do postmarketOS/Nura (Alpine Linux) para o Galaxy A51 4G, com um painel de monitoramento nativo em Go, sem Android em execução, desktop completo, X11 ou Wayland.
 
 > **Atenção:** versão alfa, validada em um **Galaxy A51 4G SM-A515F**, Exynos 9611, 4 GB de RAM e 128 GB. Não se aplica ao A51 5G ou a outros aparelhos. O kernel downstream 4.14.113 está fora do suporte upstream. As métricas foram obtidas em rede local; a escolha da forma de hospedagem e dos serviços é do usuário. Para ambientes externos, recomendamos avaliar a segurança do kernel, isolamento de rede e backups.
+
+## Protótipo físico em funcionamento
+
+As fotos abaixo são do aparelho real, registradas pelo mantenedor em 26/12/2026, sem alteração visual. No monitor e no relógio, é possível ver o sistema trabalhando com cerca de 0,5% de CPU e 387–392 MiB de RAM usada nas respectivas capturas instantâneas.
+
+![Foto real do relógio em tela cheia](docs/photos/clock-real.jpg)
+
+As renderizações dos quatro modos mais abaixo usam dados de exemplo, para facilitar a visualização de todos os recursos.
 
 ## Funcionalidades
 

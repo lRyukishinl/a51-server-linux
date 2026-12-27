@@ -32,6 +32,9 @@ func TestTouchRange(t *testing.T) {
 	}
 }
 func TestWeatherCodes(t *testing.T) {
+	if describeWeather(1) != "CÉU QUASE LIMPO" || describeWeather(2) != "PARCIALMENTE NUBLADO" {
+		t.Fatal("clear and partly cloudy weather must be distinct")
+	}
 	if describeWeather(0) != "CÉU LIMPO" || describeWeather(3) != "NUBLADO" || describeWeather(95) != "TROVOADAS" {
 		t.Fatal("incorrect weather map")
 	}

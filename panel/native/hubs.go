@@ -137,7 +137,9 @@ func describeWeather(code int) string {
 	switch {
 	case code == 0:
 		return "CÉU LIMPO"
-	case code <= 2:
+	case code == 1:
+		return "CÉU QUASE LIMPO"
+	case code == 2:
 		return "PARCIALMENTE NUBLADO"
 	case code == 3:
 		return "NUBLADO"

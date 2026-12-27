@@ -73,3 +73,7 @@ Novo boot real confirmado em 44 segundos por Wi-Fi, com captura do framebuffer c
 O painel lê o estado online de USB, AC e wireless em sysfs (e usa status explícito da bateria apenas como fallback quando esses sensores não estiverem disponíveis). Não confunde limite de carga/porcentagem com presença da alimentação. Uma mudança precisa de duas leituras consecutivas para evitar alternar a tela por ruído. Sem rede elétrica, a tela apaga e o framebuffer é liberado, mas o servidor permanece ativo. A tecla Power permite uma consulta temporária de 30 s; a preferência manual anterior à falha de energia não é alterada.
 
 Teste físico no aparelho: o responsável desconectou a alimentação e a tela apagou em aproximadamente 5 s; o Power exibiu a tela por 30 s na bateria. O SSH por Wi-Fi continuou acessível; USB reconectado com a tela restaurada, e modo econômico manual mantido ao ser selecionado. Passaram 14 testes Go, incluindo alimentação pausada, debounce, retorno da energia e cancelamento de prévia.
+
+### Reutilização de buffers e texto
+
+O HUD ativo reutiliza dois quadros lógicos e um buffer de linha para escrever segmentos contíguos no framebuffer. Um cache limitado de máscaras de texto evita rasterizar rótulos estáticos em cada amostra. Os buffers e caches são liberados no modo econômico. Testes comparam imagens, toques e regiões alteradas; o modo opcional `--profile-render` registra tempos de renderização, pintura e atualização sem expor uma interface de rede.

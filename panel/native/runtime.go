@@ -13,7 +13,10 @@ import (
 	"time"
 )
 
+var profileRender bool
+
 func main() {
+	flag.BoolVar(&profileRender, "profile-render", false, "print optional framebuffer timing diagnostics")
 	preview := flag.String("preview", "", "render sample PNG")
 	portraitPreview := flag.Bool("portrait", false, "render portrait preview")
 	previewHub := flag.Int("hub", 0, "preview hub: 0 monitor, 1 clock, 2 network, 3 health")
@@ -161,7 +164,20 @@ func main() {
 	lastClockMinute := int64(-1)
 	redraw := func() {
 		if fb != nil {
-			panOK := fb.show(renderHub(m, s, p, loc, w, n, ssh), p.Flip)
+			begin := time.Now()
+			var r0, r1 syscall.Rusage
+			if profileRender {
+				_ = syscall.Getrusage(syscall.RUSAGE_SELF, &r0)
+			}
+			im := renderHubInto(fb.nextFrame(p.Portrait), m, s, p, loc, w, n, ssh)
+			rendered := time.Now()
+			panOK := fb.show(im, p.Flip)
+			if profileRender {
+				_ = syscall.Getrusage(syscall.RUSAGE_SELF, &r1)
+				u := r1.Utime.Nano() - r0.Utime.Nano()
+				s := r1.Stime.Nano() - r0.Stime.Nano()
+				fmt.Fprintf(os.Stderr, "redraw render=%s total=%s user=%s sys=%s hub=%d portrait=%t\n", rendered.Sub(begin), time.Since(begin), time.Duration(u), time.Duration(s), p.Hub, p.Portrait)
+			}
 			lastClockMinute = time.Now().Unix() / 60
 			if panOK && (!refreshChecked || legacyRefresher) {
 				legacyControl(false)
@@ -201,6 +217,7 @@ func main() {
 			legacyControl(false)
 			refreshChecked = false
 			clearClockGlyph()
+			clearTextCache()
 			debug.FreeOSMemory()
 		}
 	}

@@ -2,6 +2,9 @@
 
 ## Melhorias posteriores à alpha
 
+- Otimização de renderização: dois buffers lógicos reutilizáveis, cache limitado de texto rasterizado e escrita por linhas contíguas no framebuffer. Cache e buffers são liberados no modo econômico. 20 testes Go executados no A51.
+- Benchmark isolado de renderização de monitor (12 quadros no aparelho, sem transferência ao LCD): aproximadamente 225 ms e 2,63 MB alocados por quadro na versão anterior; 14,6 ms e 0,46 MB após a otimização. Tempos dependem de temperatura, frequência e carga. O teste não representa toda a CPU do servidor.
+
 - Três orientações com HUD retrato nativo, quatro telas adaptadas, mapeamento de toque e renderização parcial.
 - Tensão e corrente da bateria, com aviso auxiliar em descarga abaixo de 3,65 V independentemente do percentual do driver. Sem alterar a calibração.
 - 18 testes Go executados no A51, incluindo mapeamento de toque em retrato, regiões alteradas e alerta de tensão. Renderização real de 1080 × 2400 confirmada.

@@ -81,19 +81,19 @@ func (b *frame) paintPortraitRegion(im *image.RGBA, r image.Rectangle) {
 	if v.Transp.Length > 0 {
 		alpha = 255 << v.Transp.Offset
 	}
+	if px1 <= px0 || py1 <= py0 {
+		return
+	}
+	row := b.rowBuffer((px1 - px0) * 4)
 	for py := py0; py < py1; py++ {
 		y := py * W / ph
 		for px := px0; px < px1; px++ {
 			x := px * H / pw
 			p := im.PixOffset(x, y)
 			value := uint32(im.Pix[p])<<v.Red.Offset | uint32(im.Pix[p+1])<<v.Green.Offset | uint32(im.Pix[p+2])<<v.Blue.Offset | alpha
-			for page := 0; page < pages; page++ {
-				off := (py+page*ph)*b.stride + px*4
-				if off+4 <= len(b.mem) {
-					binary.LittleEndian.PutUint32(b.mem[off:off+4], value)
-				}
-			}
+			binary.LittleEndian.PutUint32(row[(px-px0)*4:], value)
 		}
+		b.writeRow(row, py, px0, pages, ph)
 	}
 }
 func batteryVolts(m metrics) string {
@@ -371,8 +371,7 @@ func portraitHealth(i *image.RGBA, m metrics, ssh bool) {
 	}
 	text(i, 38, 1013, st, 18, "m", neon)
 }
-func renderPortrait(m metrics, s state, p prefsData, c locationConfig, w weatherState, n netHistory, ssh bool) *image.RGBA {
-	i := image.NewRGBA(image.Rect(0, 0, H, W))
+func renderPortraitInto(i *image.RGBA, m metrics, s state, p prefsData, c locationConfig, w weatherState, n netHistory, ssh bool) *image.RGBA {
 	if p.Hub == 1 {
 		portraitClock(i, m, c, w, ssh, p.ClockControls)
 		if p.ClockControls {

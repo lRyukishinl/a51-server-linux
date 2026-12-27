@@ -68,9 +68,69 @@ func face(kind string, size float64) font.Face {
 func rect(i *image.RGBA, x, y, w, h int, c color.RGBA) {
 	draw.Draw(i, image.Rect(x, y, x+w, y+h), &image.Uniform{c}, image.Point{}, draw.Src)
 }
-func text(i *image.RGBA, x, y int, s string, size float64, k string, c color.RGBA) {
+func textDirect(i *image.RGBA, x, y int, s string, size float64, k string, c color.RGBA) {
 	d := font.Drawer{Dst: i, Src: &image.Uniform{c}, Face: face(k, size), Dot: fixed.P(x, y)}
 	d.DrawString(s)
+}
+
+type glyphKey struct {
+	s, kind string
+	size    float64
+}
+type glyphEntry struct {
+	mask *image.Alpha
+	rel  image.Rectangle
+}
+
+var textCache = map[glyphKey]glyphEntry{}
+var textCacheOrder []glyphKey
+var textCacheBytes int
+
+const textCacheLimit = 2 << 20
+
+func clearTextCache() {
+	textCache = map[glyphKey]glyphEntry{}
+	textCacheOrder = nil
+	textCacheBytes = 0
+}
+func text(i *image.RGBA, x, y int, s string, size float64, k string, c color.RGBA) {
+	// Static labels are unchanged on most samples. Cache their alpha raster, not
+	// the frame or color. The large desk-clock glyph has its own separate cache.
+	if size > 100 || s == "" {
+		textDirect(i, x, y, s, size, k, c)
+		return
+	}
+	key := glyphKey{s, k, size}
+	entry, ok := textCache[key]
+	if !ok {
+		f := face(k, size)
+		bound, _ := font.BoundString(f, s)
+		r := image.Rect(bound.Min.X.Floor(), bound.Min.Y.Floor(), bound.Max.X.Ceil(), bound.Max.Y.Ceil())
+		if r.Empty() {
+			return
+		}
+		cost := r.Dx() * r.Dy()
+		if cost > textCacheLimit/4 {
+			textDirect(i, x, y, s, size, k, c)
+			return
+		}
+		for len(textCacheOrder) > 0 && (len(textCacheOrder) >= 384 || textCacheBytes+cost > textCacheLimit) {
+			oldest := textCacheOrder[0]
+			textCacheOrder[0] = glyphKey{}
+			textCacheOrder = textCacheOrder[1:]
+			old := textCache[oldest]
+			textCacheBytes -= len(old.mask.Pix)
+			delete(textCache, oldest)
+		}
+		mask := image.NewAlpha(image.Rect(0, 0, r.Dx(), r.Dy()))
+		d := font.Drawer{Dst: mask, Src: image.White, Face: f, Dot: fixed.P(-r.Min.X, -r.Min.Y)}
+		d.DrawString(s)
+		entry = glyphEntry{mask, r}
+		textCache[key] = entry
+		textCacheOrder = append(textCacheOrder, key)
+		textCacheBytes += len(mask.Pix)
+	}
+	draw.DrawMask(i, entry.rel.Add(image.Pt(x, y)), &image.Uniform{c}, image.Point{}, entry.mask, image.Point{}, draw.Over)
 }
 func line(i *image.RGBA, x0, y0, x1, y1 int, c color.RGBA) {
 	// The dashboard draws thousands of axis-aligned grid pixels. One contiguous
@@ -431,6 +491,8 @@ type frame struct {
 	stride   int
 	tty      *os.File
 	last     *image.RGBA
+	spare    *image.RGBA
+	row      []byte
 	lastFlip bool
 	forceAt  time.Time
 }
@@ -514,6 +576,20 @@ func renderRegions(previous, current *image.RGBA) []image.Rectangle {
 	return regions
 }
 func divCeil(a, b int) int { return (a + b - 1) / b }
+func (b *frame) rowBuffer(n int) []byte {
+	if cap(b.row) < n {
+		b.row = make([]byte, n)
+	}
+	return b.row[:n]
+}
+func (b *frame) writeRow(row []byte, py, px0, pages, ph int) {
+	for page := 0; page < pages; page++ {
+		off := (py+page*ph)*b.stride + px0*4
+		if off >= 0 && off+len(row) <= len(b.mem) {
+			copy(b.mem[off:off+len(row)], row)
+		}
+	}
+}
 func (b *frame) paintRegion(im *image.RGBA, flip bool, r image.Rectangle) {
 	if im.Bounds().Dx() == H && im.Bounds().Dy() == W {
 		b.paintPortraitRegion(im, r)
@@ -533,6 +609,10 @@ func (b *frame) paintRegion(im *image.RGBA, flip bool, r image.Rectangle) {
 	if v.Transp.Length > 0 {
 		alpha = 255 << v.Transp.Offset
 	}
+	if px1 <= px0 || py1 <= py0 {
+		return
+	}
+	row := b.rowBuffer((px1 - px0) * 4)
 	for py := py0; py < py1; py++ {
 		x := py * W / ph
 		if flip {
@@ -545,13 +625,9 @@ func (b *frame) paintRegion(im *image.RGBA, flip bool, r image.Rectangle) {
 			}
 			p := im.PixOffset(x, y)
 			value := uint32(im.Pix[p])<<v.Red.Offset | uint32(im.Pix[p+1])<<v.Green.Offset | uint32(im.Pix[p+2])<<v.Blue.Offset | alpha
-			for page := 0; page < pages; page++ {
-				off := (py+page*ph)*b.stride + px*4
-				if off+4 <= len(b.mem) {
-					binary.LittleEndian.PutUint32(b.mem[off:off+4], value)
-				}
-			}
+			binary.LittleEndian.PutUint32(row[(px-px0)*4:], value)
 		}
+		b.writeRow(row, py, px0, pages, ph)
 	}
 }
 
@@ -605,8 +681,25 @@ func (b *frame) framebufferMatches(im *image.RGBA, flip bool) bool {
 	}
 	return true
 }
+
+// Keep two logical frames; do not allocate a full canvas every five seconds.
+func (b *frame) nextFrame(portrait bool) *image.RGBA {
+	w, h := W, H
+	if portrait {
+		w, h = H, W
+	}
+	bounds := image.Rect(0, 0, w, h)
+	im := b.spare
+	b.spare = nil
+	if im == nil || im == b.last || im.Bounds() != bounds {
+		im = image.NewRGBA(bounds)
+	}
+	return im
+}
 func (b *frame) show(im *image.RGBA, flip bool) bool {
-	prev := b.last
+	started := time.Now()
+	old := b.last
+	prev := old
 	if b.ensureGraphics() {
 		prev = nil
 	}
@@ -623,18 +716,29 @@ func (b *frame) show(im *image.RGBA, flip bool) bool {
 		b.forceAt = time.Time{}
 	}
 	regions := renderRegions(prev, im)
+	beforePaint := time.Now()
 	for _, r := range regions {
 		b.paintRegion(im, flip, r)
 	}
+	afterPaint := time.Now()
 	b.last, b.lastFlip = im, flip
+	if old != nil && old != im {
+		b.spare = old
+	}
 	// A no-change sample need not wake the display driver.
 	if len(regions) == 0 {
+		if profileRender {
+			fmt.Fprintf(os.Stderr, "frame no-change compare=%s\n", beforePaint.Sub(started))
+		}
 		return true
 	}
 	v := b.v
 	if err := ioctlPtr(b.f.Fd(), 0x4606, unsafe.Pointer(&v)); err != nil {
 		b.last = nil // retry full frame on fallback
 		return false
+	}
+	if profileRender {
+		fmt.Fprintf(os.Stderr, "frame regions=%d compare=%s paint=%s pan=%s full=%t\n", len(regions), beforePaint.Sub(started), afterPaint.Sub(beforePaint), time.Since(afterPaint), prev == nil)
 	}
 	return true
 }

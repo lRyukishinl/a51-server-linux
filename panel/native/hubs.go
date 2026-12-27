@@ -649,10 +649,16 @@ func healthHub(i *image.RGBA, m metrics, ssh bool) {
 	text(i, 812, 433, s, 15, "m", neon)
 }
 func renderHub(m metrics, s state, p prefsData, c locationConfig, w weatherState, n netHistory, ssh bool) *image.RGBA {
+	width, height := W, H
 	if p.Portrait {
-		return renderPortrait(m, s, p, c, w, n, ssh)
+		width, height = H, W
 	}
-	i := image.NewRGBA(image.Rect(0, 0, W, H))
+	return renderHubInto(image.NewRGBA(image.Rect(0, 0, width, height)), m, s, p, c, w, n, ssh)
+}
+func renderHubInto(i *image.RGBA, m metrics, s state, p prefsData, c locationConfig, w weatherState, n netHistory, ssh bool) *image.RGBA {
+	if p.Portrait {
+		return renderPortraitInto(i, m, s, p, c, w, n, ssh)
+	}
 	if p.Hub == 1 {
 		clockFull(i, m, c, w, ssh, p.ClockControls)
 		if p.ClockControls {

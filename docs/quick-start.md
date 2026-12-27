@@ -87,7 +87,7 @@ Se o painel já está instalado, um novo build pode ser copiado e instalado com 
 | Ação | Como usar |
 |---|---|
 | Monitor, relógio, rede ou saúde | Toque na aba ou Volume + |
-| Girar 180° | Toque em Girar tela ou pressione Volume − |
+| Alternar orientação | Toque em Orientação ou pressione Volume - (paisagem esquerda, direita e retrato) |
 | Brilho | Botões − / + na barra superior |
 | Economia manual | Botão Modo econômico ou Power |
 | Relógio em tela cheia | Escolha Relógio; um toque mostra os controles por 10 s |

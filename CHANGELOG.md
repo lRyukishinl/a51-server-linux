@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.1-alpha - 2026-12-27
+
+- HUD identifica Wi-Fi, USB, Ethernet ou desconectado, em ambas as paisagens e retrato. Monitora o SSID Wi-Fi associado nos modos Monitor, Rede e Relógio; não confunde nome do perfil de conexão com nome de rede.
+- Consulta local somente leitura no driver Wi-Fi (SIOCGIWESSID), no ciclo normal de telemetria, sem scans, nmcli ou processos adicionais. Nome ausente é apresentado como indisponível, e tráfego anterior não é transferido para outra interface.
+- 26 testes Go aprovados no Galaxy A51, incluindo coleta real do SSID ativo (sem registrar o nome), estados desconectados, validação de texto e renderização em paisagem/retrato. Verificação do framebuffer real e preferências preservadas.
+- Renderizações ilustrativas atualizadas sem dados de rede privados; sem alterações no controle de clock, energia, serviços de rede ou containers.
+
 ## v0.2.0-alpha — 2026-12-27
 
 - HUD de monitoramento: clocks atuais e limites LITTLE/BIG em GHz, em paisagem e retrato, sem consultas adicionais; 22 testes Go aprovados no aparelho.

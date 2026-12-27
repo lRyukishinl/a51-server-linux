@@ -8,7 +8,7 @@
 
 [English version](README.en.md) · [Tutorial de instalação e uso](docs/quick-start.md) · [Build nativo](docs/build-native.md) · [Métricas e testes](docs/server-readiness.md)
 
-**v0.2.0-alpha** · SM-A515F · Linux nativo · Alpine/Nura · OpenRC · MIT (código original)
+**v0.2.1-alpha** · SM-A515F · Linux nativo · Alpine/Nura · OpenRC · MIT (código original)
 
 ![Foto real do A51 Server Linux em funcionamento ao lado do PC](docs/photos/monitor-real.jpg)
 
@@ -35,7 +35,7 @@ As renderizações dos quatro modos mais abaixo usam dados de exemplo, para faci
 - **Linux nativo:** inicialização direta no Linux ARM64, sem Android em segundo plano.
 - **Servidor local:** SSH via USB e Wi-Fi, firewall IPv4/IPv6 e serviço de permanência ativa; Docker, Compose e PostgreSQL opcionais.
 - **HUD leve e opcional:** interface em paisagem ou retrato renderizada diretamente no framebuffer, quatro painéis, gráficos de CPU/RAM e RX/TX.
-- **Monitoramento:** RAM disponível, disco, IP, tráfego, uptime, temperatura da CPU e da bateria, carga, SSH e zRAM.
+- **Monitoramento:** RAM disponível, disco, tipo de conexão local (Wi-Fi/USB/Ethernet), SSID ativo da rede Wi-Fi quando confirmado, IP, tráfego, uptime, temperatura da CPU e da bateria, carga, SSH e zRAM.
 - **Relógio de mesa:** hora, data, previsão da cidade configurável e resumo do sistema; sem GPS.
 - **Controle local:** brilho, três orientações (paisagem nos dois sentidos e retrato), quatro painéis, reiniciar/desligar com confirmação, preferências persistentes.
 - **Economia inteligente:** apaga a tela ao perder alimentação externa, sem suspender o servidor; permite consulta temporária por 30 segundos na bateria. Quando a energia retorna, restaura a preferência anterior.
@@ -78,7 +78,7 @@ Resultados medidos no SM-A515F durante os testes de laboratório em 26/12/2026. 
 | PostgreSQL, média / latência / RAM final | 4.388,65 TPS / 1,823 ms / 48,06 MiB |
 | Economia após perda de energia | tela apagou em aproximadamente 5 s (teste físico) |
 | Consulta temporária pela bateria | 30 s pelo botão Power (teste físico) |
-| Testes do HUD | 14 testes Go aprovados no aparelho |
+| Testes do HUD | 26 testes Go aprovados no aparelho |
 
 As métricas de consumo foram medidas durante versões progressivamente otimizadas do HUD; não são uma garantia de consumo máximo. O pgbench foi executado em um contêiner **isolado e descartável**, não é um teste de aplicação real nem de quantidade simultânea de usuários. O Docker estava parado ao medir o sistema ocioso. Veja [metodologia, resultados e limitações](docs/server-readiness.md) e [testes do HUD](docs/panel-design.md).
 

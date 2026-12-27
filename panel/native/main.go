@@ -243,7 +243,7 @@ type metrics struct {
 	CPU, Used, Total, DiskUsed, DiskTotal, SwapUsed, SwapTotal, Temp, Battery, RX, TX float64
 	Available, Cache, DiskAvailable, BatteryTemp, ChargeLimit                         float64
 	RXTotal, TXTotal                                                                  float64
-	BatteryState, Signal                                                              string
+	BatteryState, Signal, SSID                                                        string
 	PowerKnown, ExternalPower                                                         bool
 	BatteryVoltage, BatteryCurrent                                                    float64
 	BatteryCurrentValid                                                               bool
@@ -312,7 +312,7 @@ func (c *collector) sample() metrics {
 	}
 	for _, dev := range []string{"wlan0", "usb0", "eth0"} {
 		a, e := net.InterfaceByName(dev)
-		if e != nil || a.Flags&net.FlagUp == 0 {
+		if e != nil || a.Flags&net.FlagUp == 0 || read("/sys/class/net/"+dev+"/carrier") == "0" {
 			continue
 		}
 		addrs, _ := a.Addrs()
@@ -329,17 +329,19 @@ func (c *collector) sample() metrics {
 		}
 	}
 	m.Online = m.IP != ""
-	if m.IP == "" {
-		m.IP = "SEM REDE"
-		m.If = "wlan0"
+	var rx, tx float64
+	if m.Online {
+		rx = num("/sys/class/net/" + m.If + "/statistics/rx_bytes")
+		tx = num("/sys/class/net/" + m.If + "/statistics/tx_bytes")
+	} else {
+		m.IP = "--"
 	}
-	rx := num("/sys/class/net/" + m.If + "/statistics/rx_bytes")
-	tx := num("/sys/class/net/" + m.If + "/statistics/tx_bytes")
 	m.RXTotal, m.TXTotal = rx, tx
 	if m.Online && m.If == "wlan0" {
 		m.Signal = signalInfo()
+		m.SSID = queryWiFiSSID(m.If)
 	}
-	if c.iface == m.If && !c.lastTime.IsZero() {
+	if m.Online && c.iface == m.If && !c.lastTime.IsZero() {
 		sec := now.Sub(c.lastTime).Seconds()
 		if sec > 0 {
 			m.RX = math.Max(0, (rx-c.rx)/sec)
@@ -399,12 +401,8 @@ func drawPanel(m metrics, s state) *image.RGBA {
 	}
 	text(i, 26, 42, "A51  /  SERVER LINUX", 31, "b", white)
 	text(i, 28, 66, "NATIVE ARM64   •   SYSTEM MONITOR", 14, "m", dim)
-	status := "●  REDE ATIVA"
-	col := green
-	if !m.Online {
-		status = "●  SEM REDE"
-		col = warn
-	}
+	status := "●  " + netStatus(m)
+	col := netColor(m)
 	text(i, 790, 34, status, 18, "b", col)
 	text(i, 790, 58, "UP  "+m.Up, 15, "m", mint)
 	text(i, 1061, 34, time.Now().Format("15:04:05"), 20, "m", white)

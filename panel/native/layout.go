@@ -73,13 +73,13 @@ func monitorRevised(i *image.RGBA, m metrics, ssh bool) {
 	gauge(i, 804, 181, 359, 12, pct(m.DiskUsed, m.DiskTotal), neon)
 	right(i, 1162, 215, fmt.Sprintf("%.1f%%   •   %s de %s", pct(m.DiskUsed, m.DiskTotal), gb(m.DiskUsed), gb(m.DiskTotal)), 14, "m", label)
 	card2(i, 790, 237, 388, 105)
-	icon(i, "wifi", 804, 246, neon)
-	text(i, 853, 265, netLabel(m), 20, "b", neon)
+	icon(i, netIcon(m), 804, 246, netColor(m))
+	text(i, 853, 265, netLabel(m), 19, "b", netColor(m))
 	right(i, 1162, 265, m.IP, 20, "m", white)
 	line(i, 802, 280, 1166, 280, panelBorder)
 	text(i, 805, 306, "↓ "+mbps(m.RX), 18, "m", neon)
 	right(i, 1162, 306, "↑ "+mbps(m.TX), 18, "m", cyan)
-	text(i, 805, 329, "TRÁFEGO AO VIVO", 12, "m", cool)
+	text(i, 805, 329, netDetail(m), 13, "m", cool)
 	card2(i, 790, 352, 188, 102)
 	icon(i, "battery", 802, 363, neon)
 	text(i, 851, 383, "BATERIA", 14, "m", label)
@@ -162,10 +162,11 @@ func clockFull(i *image.RGBA, m metrics, c locationConfig, w weatherState, ssh b
 		if ssh {
 			tag = "SSH ATIVO"
 		}
-		center(i, W/2, 492, fmt.Sprintf("%s   •   %s   •   %s", netLabel(m), m.IP, tag), 16, "m", hex(0x91b3a7))
+		center(i, W/2, 492, fmt.Sprintf("%s   •   %s   •   %s", netCaption(m), m.IP, tag), 16, "m", hex(0x91b3a7))
 		center(i, W/2, 524, "TOQUE PARA CONTROLES", 12, "m", hex(0x426354))
 	} else {
-		center(i, W/2, 446, fmt.Sprintf("CPU %.1f%%  •  RAM %.0f MiB  •  %s", m.CPU, m.Used/1048576, m.IP), 16, "m", label)
+		center(i, W/2, 443, fmt.Sprintf("CPU %.1f%%  •  RAM %.0f MiB  •  %s  •  %s", m.CPU, m.Used/1048576, netLabel(m), m.IP), 16, "m", label)
+		center(i, W/2, 461, netDetail(m), 13, "m", cool)
 	}
 	// Indicate cached forecast without cluttering the clock.
 	if w.Valid && time.Since(w.At) > time.Hour && !controls {

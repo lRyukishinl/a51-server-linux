@@ -10,9 +10,9 @@ A instalação base do Linux funciona por console/SSH, sem desktop gráfico. O H
 
 | Recurso | O que mostra ou faz |
 |---|---|
-| Monitor | CPU total, oito núcleos, temperatura de CPU, histórico de cinco minutos e clocks atuais/limites dos quatro núcleos LITTLE e quatro BIG em GHz; RAM usada/total/disponível e histórico, zRAM, disco disponível, IP, tráfego em Mbps, bateria e SSH. |
-| Relógio | Hora grande no fuso escolhido, data, temperatura externa e máximas/mínimas da cidade configurada; resumo CPU, RAM, disco, bateria, IP e SSH. |
-| Rede | Tráfego RX/TX em tempo real e histórico, interface em uso, IP local, sinal Wi-Fi, bytes recebidos/enviados e SSH. |
+| Monitor | CPU total, oito núcleos, temperatura de CPU, histórico de cinco minutos e clocks atuais/limites dos quatro núcleos LITTLE e quatro BIG em GHz; RAM usada/total/disponível e histórico, zRAM, disco disponível, tipo de conexão local, SSID ativo quando Wi-Fi, IP, tráfego em Mbps, bateria e SSH. |
+| Relógio | Hora grande no fuso escolhido, data, temperatura externa e máximas/mínimas da cidade configurada; resumo CPU, RAM, disco, bateria, tipo de conexão, SSID ativo quando Wi-Fi, IP e SSH. |
+| Rede | Tráfego RX/TX em tempo real e histórico, interface em uso, SSID associado quando confirmado, IP local, sinal Wi-Fi, bytes recebidos/enviados e SSH. |
 | Saúde | Temperatura CPU e bateria, capacidade reportada, tensão/corrente e limite de carga da bateria, estado de carregamento/alimentação externa, uptime, RAM e zRAM disponíveis. |
 | Brilho | Ajuste da iluminação e persistência da preferência. |
 | Rotação | Três orientações: paisagem nos dois sentidos e retrato nativo, com controle de toque coerente; não depende de acelerômetro funcional. |
@@ -22,7 +22,7 @@ A instalação base do Linux funciona por console/SSH, sem desktop gráfico. O H
 | Persistência | Modo escolhido, rotação e brilho; configuração opcional de cidade/fuso. |
 | Recuperação | Detecta console que interfere com framebuffer e restaura a tela automaticamente. |
 
-Os clocks são os valores informados pelo kernel (scaling_cur_freq / scaling_max_freq), atualizados com a telemetria normal a cada 5 segundos; o HUD não altera clocks nem desativa proteções. Os gráficos são um histórico curto de telemetria local, não medem conexões ou sessões de aplicativos. Indicador LAN não comprova acesso externo à internet. A RAM disponível é estimativa MemAvailable do Linux, não total menos RAM usada. Os números de armazenamento usam GiB/MiB, descontando a reserva do sistema.
+Os clocks são os valores informados pelo kernel (scaling_cur_freq / scaling_max_freq), atualizados com a telemetria normal a cada 5 segundos; o HUD não altera clocks nem desativa proteções. Os gráficos são um histórico curto de telemetria local, não medem conexões ou sessões de aplicativos. O indicador de conexão distingue Wi-Fi, USB, Ethernet e offline conforme a interface local com IPv4 e link válido. O SSID Wi-Fi associado é consultado diretamente pelo ioctl de leitura SIOCGIWESSID no ciclo normal de telemetria, sem scans, processos adicionais ou polling do NetworkManager. Se o driver não retornar o nome, aparece SSID: INDISPONÍVEL; ao perder conexão ou trocar de interface, o nome anterior não é mantido. O indicador não comprova acesso externo à internet. A RAM disponível é estimativa MemAvailable do Linux, não total menos RAM usada. Os números de armazenamento usam GiB/MiB, descontando a reserva do sistema.
 
 ## Infraestrutura do servidor
 

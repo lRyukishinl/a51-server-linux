@@ -152,12 +152,8 @@ func pbutton(i *image.RGBA, x, y, w, h int, s string, c color.RGBA, active bool,
 func portraitHeader(i *image.RGBA, m metrics, p prefsData, c locationConfig) {
 	rect(i, 16, 20, 508, 182, dark)
 	text(i, 24, 52, "A51 SERVER", 33, "b", neon)
-	tag := "OFFLINE"
-	col := warn
-	if m.Online {
-		tag = "LAN ATIVA"
-		col = neon
-	}
+	tag := netStatus(m)
+	col := netColor(m)
 	right(i, 514, 51, tag, 17, "b", col)
 	text(i, 24, 81, "LINUX // ALPINE • "+m.Up, 17, "m", label)
 	right(i, 514, 81, localClock(c).Format("15:04"), 20, "m", white)
@@ -239,12 +235,12 @@ func portraitMonitor(i *image.RGBA, m metrics, ssh bool) {
 	gauge(i, 35, 698, 470, 15, pct(m.DiskUsed, m.DiskTotal), neon)
 	text(i, 35, 741, fmt.Sprintf("%.1f%% usado • %s / %s", pct(m.DiskUsed, m.DiskTotal), gb(m.DiskUsed), gb(m.DiskTotal)), 17, "m", label)
 	card2(i, 20, 773, 500, 125)
-	icon(i, "wifi", 35, 784, neon)
-	text(i, 90, 812, netLabel(m), 23, "b", neon)
+	icon(i, netIcon(m), 35, 784, netColor(m))
+	text(i, 90, 812, netLabel(m), 23, "b", netColor(m))
 	right(i, 505, 812, m.IP, 20, "m", white)
 	text(i, 35, 850, "↓ "+mbps(m.RX), 22, "m", neon)
 	right(i, 505, 850, "↑ "+mbps(m.TX), 22, "m", cyan)
-	text(i, 35, 879, "TRÁFEGO AO VIVO", 14, "m", cool)
+	text(i, 35, 879, netDetail(m), 15, "m", cool)
 	card2(i, 20, 909, 306, 133)
 	icon(i, "battery", 35, 920, neon)
 	text(i, 87, 948, "BATERIA", 20, "b", white)
@@ -298,15 +294,16 @@ func portraitClock(i *image.RGBA, m metrics, c locationConfig, w weatherState, s
 	if ssh {
 		tag = "SSH ATIVO"
 	}
-	center(i, H/2, 957, netLabel(m)+" • "+m.IP, 19, "m", cool)
-	center(i, H/2, 992, tag, 18, "m", cool)
+	center(i, H/2, 938, netLabel(m)+" • "+m.IP, 19, "m", cool)
+	center(i, H/2, 969, netDetail(m), 17, "m", cool)
+	center(i, H/2, 1000, tag, 18, "m", cool)
 	if !controls {
 		center(i, H/2, 1138, "TOQUE PARA CONTROLES", 15, "m", hex(0x426354))
 	}
 }
 func portraitNetwork(i *image.RGBA, m metrics, n netHistory, ssh bool) {
 	card2(i, 20, 210, 500, 437)
-	icon(i, "wifi", 35, 225, neon)
+	icon(i, netIcon(m), 35, 225, netColor(m))
 	text(i, 90, 255, "RADAR DE TRÁFEGO", 26, "b", white)
 	text(i, 35, 305, "↓ RX "+mbps(m.RX), 24, "m", neon)
 	text(i, 35, 337, "↑ TX "+mbps(m.TX), 24, "m", cyan)
@@ -325,9 +322,10 @@ func portraitNetwork(i *image.RGBA, m metrics, n netHistory, ssh bool) {
 	}
 	text(i, 35, 627, "ESCALA "+mbps(mx)+" • 5 MIN", 17, "m", cool)
 	card2(i, 20, 660, 500, 175)
-	text(i, 38, 698, "INTERFACE • "+netLabel(m), 20, "m", label)
-	text(i, 38, 758, m.IP, 36, "b", neon)
-	text(i, 38, 807, "SINAL "+m.Signal, 21, "m", white)
+	text(i, 38, 696, "INTERFACE • "+netLabel(m), 20, "m", netColor(m))
+	text(i, 38, 745, m.IP, 34, "b", netColor(m))
+	text(i, 38, 782, netDetail(m), 17, "m", white)
+	text(i, 38, 814, netSignal(m), 19, "m", label)
 	card2(i, 20, 848, 500, 194)
 	text(i, 38, 885, "TOTAL DA INTERFACE", 18, "m", label)
 	text(i, 38, 930, "↓ "+formatBytes(m.RXTotal), 28, "b", neon)

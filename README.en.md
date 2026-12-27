@@ -4,7 +4,7 @@
 
 [Português](README.md) · [Installation & usage guide (Portuguese)](docs/quick-start.md) · [Native build notes](docs/build-native.md)
 
-**Give a retired Samsung Galaxy A51 a second life as a native ARM64 Linux home server.** Experimental v0.2.0-alpha, tested on only the SM-A515F (Galaxy A51 4G, Exynos 9611, 4 GB/128 GB). Built on postmarketOS/Nura, Alpine Linux and OpenRC, with a lightweight Go framebuffer dashboard.
+**Give a retired Samsung Galaxy A51 a second life as a native ARM64 Linux home server.** Experimental v0.2.1-alpha, tested on only the SM-A515F (Galaxy A51 4G, Exynos 9611, 4 GB/128 GB). Built on postmarketOS/Nura, Alpine Linux and OpenRC, with a lightweight Go framebuffer dashboard.
 
 ![Real Galaxy A51 running the monitor dashboard](docs/photos/monitor-real.jpg)
 
@@ -23,7 +23,7 @@ The dashboard renderings below use sample data.
 - Native ARM64 Linux, no Android running in the background.
 - SSH over USB and Wi-Fi; LAN firewall and always-on server configuration.
 - Optional Docker/Compose and PostgreSQL, validated with synthetic workloads.
-- Optional HUD with four dashboard modes: monitor, full-screen clock, network and health. CPU/RAM history, disk, network, SSH, temperatures, battery, uptime and zRAM.
+- Optional HUD with four dashboard modes: monitor, full-screen clock, network and health. CPU/RAM history, disk, local connection type (Wi-Fi/USB/Ethernet), active Wi-Fi SSID when confirmed, network traffic, SSH, temperatures, battery, uptime and zRAM.
 - Touch controls, two landscape orientations and portrait, brightness, persistent settings, confirmed shutdown/reboot.
 - Automatic display sleep on external power loss, temporary 30-second battery preview, restore the previous display preference when power returns.
 - Optional 80% battery charge limit, depending on the device driver. Battery voltage/current and an advisory low-voltage warning do not replace SOC validation.
@@ -47,7 +47,7 @@ The dashboard renderings below use sample data.
 | PostgreSQL synthetic benchmark | 4,388.65 TPS, zero failures, 1.823 ms mean |
 | Display sleep after unplugging | approximately 5 s, physical test |
 | Battery preview using Power | 30 s, physical test |
-| Go unit tests on real A51 | 14 passed |
+| Go unit tests on real A51 | 26 passed |
 
 Measurements were taken during progressive HUD optimizations at rest, using one device; not guaranteed capacity or production load. PostgreSQL test was a disposable isolated 100,000-row, 8-client, read-only pgbench. See [full results](docs/server-readiness.md).
 

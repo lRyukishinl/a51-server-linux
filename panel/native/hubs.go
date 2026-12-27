@@ -258,18 +258,6 @@ func sshListening() bool {
 	}
 	return false
 }
-func netLabel(m metrics) string {
-	if !m.Online {
-		return "SEM REDE"
-	}
-	if m.If == "wlan0" {
-		return "WI-FI"
-	}
-	if m.If == "usb0" {
-		return "USB"
-	}
-	return strings.ToUpper(m.If)
-}
 func mbps(v float64) string { return fmt.Sprintf("%.2f Mbps", v*8/1000000) }
 func gauge(i *image.RGBA, x, y, w, h int, p float64, c color.RGBA) {
 	round(i, x, y, w, h, h/2, panelBorder)
@@ -328,6 +316,12 @@ func icon(i *image.RGBA, kind string, x, y int, c color.RGBA) {
 			}
 		}
 		round(i, x+19, y+30, 5, 5, 2, c)
+	case "network":
+		round(i, x+1, y+10, 14, 18, 3, c)
+		round(i, x+29, y+10, 14, 18, 3, c)
+		line(i, x+15, y+19, x+29, y+19, c)
+		rect(i, x+5, y+14, 6, 10, panelFill)
+		rect(i, x+33, y+14, 6, 10, panelFill)
 	case "battery":
 		round(i, x+1, y+8, 36, 24, 4, c)
 		rect(i, x+5, y+12, 28, 16, panelFill)
@@ -354,14 +348,9 @@ func header(i *image.RGBA, m metrics, p prefsData, c locationConfig) {
 	text(i, 346, 58, m.Up, 19, "m", white)
 	text(i, 564, 37, "LINUX  //  ALPINE", 16, "m", label)
 	text(i, 564, 58, "ARM64   •   "+fmt.Sprintf("%d CORES", m.Cores), 15, "m", cool)
-	col := neon
-	status := "● LAN ATIVA"
-	if !m.Online {
-		col = warn
-		status = "● OFFLINE"
-	}
+	col := netColor(m)
 	pill(i, 1012, 22, 158, 44, col, false)
-	text(i, 1031, 50, status, 19, "b", col)
+	center(i, 1091, 50, "● "+netStatus(m), 17, "b", col)
 	line(i, 20, 74, 1180, 74, neon)
 	for j, name := range hubNames {
 		x := 22 + j*198
@@ -547,7 +536,7 @@ func signalInfo() string {
 }
 func networkHub(i *image.RGBA, m metrics, n netHistory, ssh bool) {
 	card2(i, 20, 126, 764, 328)
-	icon(i, "wifi", 39, 142, neon)
+	icon(i, netIcon(m), 39, 142, netColor(m))
 	text(i, 91, 166, "RADAR DE TRÁFEGO", 30, "b", white)
 	text(i, 41, 207, "↓ RX  "+mbps(m.RX), 28, "m", neon)
 	text(i, 410, 207, "↑ TX  "+mbps(m.TX), 28, "m", cyan)
@@ -565,9 +554,10 @@ func networkHub(i *image.RGBA, m metrics, n netHistory, ssh bool) {
 	}
 	text(i, 44, 444, "ESCALA  "+mbps(max)+"  /  HISTÓRICO 5 MIN", 14, "m", cool)
 	card2(i, 797, 126, 381, 154)
-	text(i, 818, 160, "INTERFACE  /  "+netLabel(m), 18, "m", label)
-	text(i, 818, 207, m.IP, 35, "b", neon)
-	text(i, 818, 251, "SINAL  "+m.Signal, 19, "m", white)
+	text(i, 818, 159, "INTERFACE  /  "+netLabel(m), 17, "m", netColor(m))
+	text(i, 818, 201, m.IP, 32, "b", netColor(m))
+	text(i, 818, 235, netDetail(m), 14, "m", white)
+	text(i, 818, 263, netSignal(m), 16, "m", label)
 	card2(i, 797, 291, 381, 163)
 	text(i, 818, 325, "TOTAL DA INTERFACE", 16, "m", label)
 	text(i, 818, 366, "↓ "+formatBytes(m.RXTotal), 26, "b", neon)

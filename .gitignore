@@ -41,3 +41,7 @@ config.json
 *known_hosts*
 *authorized_keys*
 *passphrase*
+
+# Optional CPU profile local builds
+/tools/cpu-profile/a51-cpu-profile
+/tools/cpu-profile/*.test

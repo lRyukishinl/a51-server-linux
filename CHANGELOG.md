@@ -1,6 +1,9 @@
 # Changelog
 
-## Melhorias posteriores à alpha
+## v0.2.0-alpha — 2026-12-27
+
+- HUD de monitoramento: clocks atuais e limites LITTLE/BIG em GHz, em paisagem e retrato, sem consultas adicionais; 22 testes Go aprovados no aparelho.
+- Controle adaptativo opcional de CPU com política térmica v3 testada em um A51, código-fonte, serviço OpenRC, validação somente leitura e trava de instância; preserva proteções térmicas do kernel. Guardas públicas adicionais validadas por testes simulados; não é overclock.
 
 - Otimização de renderização: dois buffers lógicos reutilizáveis, cache limitado de texto rasterizado e escrita por linhas contíguas no framebuffer. Cache e buffers são liberados no modo econômico. 20 testes Go executados no A51.
 - Benchmark isolado de renderização de monitor (12 quadros no aparelho, sem transferência ao LCD): aproximadamente 225 ms e 2,63 MB alocados por quadro na versão anterior; 14,6 ms e 0,46 MB após a otimização. Tempos dependem de temperatura, frequência e carga. O teste não representa toda a CPU do servidor.

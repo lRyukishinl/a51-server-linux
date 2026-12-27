@@ -8,7 +8,7 @@
 
 [English version](README.en.md) · [Tutorial de instalação e uso](docs/quick-start.md) · [Build nativo](docs/build-native.md) · [Métricas e testes](docs/server-readiness.md)
 
-**v0.1.0-alpha** · SM-A515F · Linux nativo · Alpine/Nura · OpenRC · MIT (código original)
+**v0.2.0-alpha** · SM-A515F · Linux nativo · Alpine/Nura · OpenRC · MIT (código original)
 
 ![Foto real do A51 Server Linux em funcionamento ao lado do PC](docs/photos/monitor-real.jpg)
 
@@ -41,6 +41,7 @@ As renderizações dos quatro modos mais abaixo usam dados de exemplo, para faci
 - **Economia inteligente:** apaga a tela ao perder alimentação externa, sem suspender o servidor; permite consulta temporária por 30 segundos na bateria. Quando a energia retorna, restaura a preferência anterior.
 - **Carga protegida:** tensão e corrente, aviso independente de tensão baixa em descarga; limite opcional de 80% quando o driver do aparelho suporta; o HUD distingue alimentação externa de carregamento da bateria.
 - **Otimizações:** renderização incremental, cache do relógio, recuperação do framebuffer após o console iniciar, liberação de memória no modo econômico.
+- **Perfil adaptativo opcional de CPU:** ajusta os tetos de frequência dos grupos LITTLE/BIG sob demanda e conserva a proteção térmica original; [compatibilidade, instalação e medições](docs/cpu-profile.md).
 
 ## Quatro painéis
 
@@ -153,6 +154,8 @@ O servidor consulta o Open-Meteo apenas enquanto o relógio está ativo, usando 
 | [docs/panel-design.md](docs/panel-design.md) | Arquitetura e otimizações do HUD |
 | [SECURITY.md](SECURITY.md) | Limitações de segurança e relatos privados |
 | [panel/native/](panel/native/) | Código Go do HUD e testes |
+| [docs/cpu-profile.md](docs/cpu-profile.md) | Controle adaptativo opcional de CPU, limites, testes e instalação |
+| [tools/cpu-profile/](tools/cpu-profile/) | Controlador de clock ARM64, testes e serviço OpenRC |
 | [tools/](tools/) | Scripts auxiliares de preparação e diagnóstico |
 
 ## Créditos e licenciamento

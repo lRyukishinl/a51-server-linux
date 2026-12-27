@@ -237,6 +237,8 @@ func cpuUsage(previous, current cpuSample) float64 {
 	return pct(float64(total-idle), float64(total))
 }
 
+type cpuClock struct{ Current, Limit int64 }
+
 type metrics struct {
 	CPU, Used, Total, DiskUsed, DiskTotal, SwapUsed, SwapTotal, Temp, Battery, RX, TX float64
 	Available, Cache, DiskAvailable, BatteryTemp, ChargeLimit                         float64
@@ -248,6 +250,7 @@ type metrics struct {
 	MaxBrightness                                                                     int
 	IP, If, Up                                                                        string
 	Cores                                                                             int
+	LittleClock, BigClock                                                             cpuClock
 	Online                                                                            bool
 
 	History, RAMHistory []float64
@@ -271,6 +274,8 @@ func (c *collector) sample() metrics {
 	}
 	cs := cpu()
 	m.CPU = cpuUsage(c.last, cs)
+	m.LittleClock = readCPUClock(read, "policy0")
+	m.BigClock = readCPUClock(read, "policy4")
 	c.last = cs
 	c.hist = append(c.hist, m.CPU)
 	if len(c.hist) > 64 {

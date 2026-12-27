@@ -1,0 +1,19 @@
+#!/sbin/openrc-run
+description="Adaptive A51 CPU frequency and conservative thermal control"
+command="/usr/local/sbin/a51-cpu-profile"
+command_args="--status /run/a51-cpu-profile/status.json --restore-on-exit"
+supervisor="supervise-daemon"
+respawn_delay=5
+respawn_max=3
+respawn_period=60
+output_log="/dev/null"
+error_log="/var/log/a51-cpu-profile.err"
+depend() {
+    need localmount
+    after bootmisc
+}
+start_pre() {
+    checkpath --directory --mode 0755 /run/a51-cpu-profile
+    checkpath --file --mode 0600 /var/log/a51-cpu-profile.err
+    "$command" --check
+}

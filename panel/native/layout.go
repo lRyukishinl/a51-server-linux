@@ -26,7 +26,7 @@ func shortText(s string, max int) string {
 	return s
 }
 func monitorRevised(i *image.RGBA, m metrics, ssh bool) {
-	// Equal-size CPU and RAM history panels. All labels remain legible in landscape.
+	// Equal-size CPU and RAM cards; CPU reserves space for the two clock readings.
 	card2(i, 20, 126, 373, 328)
 	icon(i, "cpu", 35, 138, neon)
 	text(i, 88, 166, "CPU", 28, "b", white)
@@ -34,9 +34,15 @@ func monitorRevised(i *image.RGBA, m metrics, ssh bool) {
 	text(i, 36, 192, fmt.Sprintf("%d NÚCLEOS", m.Cores), 15, "m", label)
 	right(i, 375, 192, "HISTÓRICO 5 MIN", 13, "m", cool)
 	for j, v := range []string{"100%", "75%", "50%", "25%", "0%"} {
-		text(i, 35, 222+j*43, v, 12, "m", label)
+		text(i, 35, 221+j*29, v, 12, "m", label)
 	}
-	chart(i, 78, 214, 298, 172, m.History, 100, neon)
+	chart(i, 78, 213, 298, 116, m.History, 100, neon)
+	line(i, 34, 340, 380, 340, panelBorder)
+	text(i, 36, 355, "CLOCK GHz  •  ATUAL / LIMITE", 13, "m", cool)
+	text(i, 36, 377, "LITTLE", 15, "m", label)
+	right(i, 375, 377, clockPair(m.LittleClock), 18, "m", neon)
+	text(i, 36, 398, "BIG", 15, "m", label)
+	right(i, 375, 398, clockPair(m.BigClock), 18, "m", cyan)
 	line(i, 34, 408, 380, 408, panelBorder)
 	text(i, 36, 435, "TEMP. CPU", 14, "m", cool)
 	ts := "--"

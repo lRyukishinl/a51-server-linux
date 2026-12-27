@@ -4,7 +4,7 @@
 
 [Português](README.md) · [Installation & usage guide (Portuguese)](docs/quick-start.md) · [Native build notes](docs/build-native.md)
 
-**Give a retired Samsung Galaxy A51 a second life as a native ARM64 Linux home server.** Experimental v0.1.0-alpha, tested on only the SM-A515F (Galaxy A51 4G, Exynos 9611, 4 GB/128 GB). Built on postmarketOS/Nura, Alpine Linux and OpenRC, with a lightweight Go framebuffer dashboard.
+**Give a retired Samsung Galaxy A51 a second life as a native ARM64 Linux home server.** Experimental v0.2.0-alpha, tested on only the SM-A515F (Galaxy A51 4G, Exynos 9611, 4 GB/128 GB). Built on postmarketOS/Nura, Alpine Linux and OpenRC, with a lightweight Go framebuffer dashboard.
 
 ![Real Galaxy A51 running the monitor dashboard](docs/photos/monitor-real.jpg)
 
@@ -28,6 +28,7 @@ The dashboard renderings below use sample data.
 - Automatic display sleep on external power loss, temporary 30-second battery preview, restore the previous display preference when power returns.
 - Optional 80% battery charge limit, depending on the device driver. Battery voltage/current and an advisory low-voltage warning do not replace SOC validation.
 - Incremental framebuffer refresh, cached clock digits and automatic recovery if the boot console overwrites the HUD.
+- Optional adaptive CPU frequency ceilings for the Exynos 9611 LITTLE/BIG clusters, with a conservative thermal policy and native kernel protections left intact. [Compatibility, setup and measurements (Portuguese)](docs/cpu-profile.md).
 
 | Clock | Health |
 |---|---|

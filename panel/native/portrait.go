@@ -210,13 +210,23 @@ func portraitGraph(i *image.RGBA, m metrics, y int, ram bool) {
 	text(i, 88, y+40, name, 28, "b", white)
 	right(i, 503, y+44, fmt.Sprintf("%.1f%%", value), 37, "b", col)
 	text(i, 35, y+66, sub, 15, "m", label)
-	right(i, 504, y+190, "5 MIN", 13, "m", cool)
-	for j, t := range []string{"100%", "75%", "50%", "25%", "0%"} {
-		text(i, 36, y+84+j*22, t, 11, "m", label)
-	}
-	chart(i, 78, y+80, 423, 92, hist, 100, col)
 	if ram {
+		right(i, 504, y+190, "5 MIN", 13, "m", cool)
+		for j, t := range []string{"100%", "75%", "50%", "25%", "0%"} {
+			text(i, 36, y+84+j*22, t, 11, "m", label)
+		}
+		chart(i, 78, y+80, 423, 92, hist, 100, col)
 		text(i, 35, y+190, fmt.Sprintf("ZRAM %.0f MiB / %s", m.SwapUsed/1048576, gb(m.SwapTotal)), 14, "m", cool)
+	} else {
+		for j, t := range []string{"100%", "50%", "0%"} {
+			text(i, 36, y+86+j*27, t, 11, "m", label)
+		}
+		chart(i, 78, y+80, 423, 54, hist, 100, col)
+		line(i, 35, y+146, 504, y+146, panelBorder)
+		text(i, 35, y+162, "CLOCK GHz  •  ATUAL / LIMITE", 13, "m", cool)
+		right(i, 504, y+162, "5 MIN", 13, "m", cool)
+		text(i, 35, y+189, "LITTLE  "+clockPair(m.LittleClock), 17, "m", neon)
+		right(i, 504, y+189, "BIG  "+clockPair(m.BigClock), 17, "m", cyan)
 	}
 }
 func portraitMonitor(i *image.RGBA, m metrics, ssh bool) {

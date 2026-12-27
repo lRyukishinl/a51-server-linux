@@ -13,9 +13,9 @@ A instalação base do Linux funciona por console/SSH, sem desktop gráfico. O H
 | Monitor | CPU total, oito núcleos, temperatura de CPU, histórico de cinco minutos; RAM usada/total/disponível e histórico, zRAM, disco disponível, IP, tráfego em Mbps, bateria e SSH. |
 | Relógio | Hora grande no fuso escolhido, data, temperatura externa e máximas/mínimas da cidade configurada; resumo CPU, RAM, disco, bateria, IP e SSH. |
 | Rede | Tráfego RX/TX em tempo real e histórico, interface em uso, IP local, sinal Wi-Fi, bytes recebidos/enviados e SSH. |
-| Saúde | Temperatura CPU e bateria, capacidade e limite de carga da bateria, estado de carregamento/alimentação externa, uptime, RAM e zRAM disponíveis. |
+| Saúde | Temperatura CPU e bateria, capacidade reportada, tensão/corrente e limite de carga da bateria, estado de carregamento/alimentação externa, uptime, RAM e zRAM disponíveis. |
 | Brilho | Ajuste da iluminação e persistência da preferência. |
-| Rotação | Inversão em 180° com controle de toque coerente; não depende de acelerômetro funcional. |
+| Rotação | Três orientações: paisagem nos dois sentidos e retrato nativo, com controle de toque coerente; não depende de acelerômetro funcional. |
 | Economia manual | Apaga o LCD, libera framebuffer/cache e mantém somente os pequenos recursos necessários para despertar o HUD. |
 | Economia automática | Apaga a tela na falta de alimentação externa (teste físico: cerca de 5 s); servidor permanece funcionando. Power mostra a tela temporariamente por 30 s, e o retorno da alimentação restaura a preferência que tinha antes. |
 | Reiniciar/desligar | Controles locais com confirmação que expira, sem comandos acidentais após apagar a tela. |
@@ -57,3 +57,6 @@ Não execute todos os serviços ao mesmo tempo sem medir RAM, CPU, temperatura, 
 O sistema não contém uma central de instalação de todos os servidores acima, serviços públicos, hospedagem garantida, aplicativo Android, ROM pronta, firmware de terceiros ou dados de usuários. O kernel antigo e o estado do dispositivo merecem atenção. Os testes foram feitos em rede local; cada pessoa decide como hospedar seus serviços. Para acesso externo, recomendamos isolamento de rede, revisão de segurança e backups independentes.
 
 Veja [tutorial de uso](quick-start.md), [build nativo](build-native.md) e [métricas reais](server-readiness.md).
+
+### Leitura da bateria
+O HUD exibe o SOC informado pelo driver, não recalcula a porcentagem pela tensão. A aba Saúde também exibe tensão e corrente e marca tensão baixa (<3,65 V) durante descarga. É um aviso auxiliar, não uma calibração nem desligamento automático. O driver SM5713 calcula o contador de carga a partir do próprio SOC; não é uma verificação independente.

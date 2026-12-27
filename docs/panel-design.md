@@ -2,7 +2,7 @@
 
 ## Arquitetura
 - Aplicação Go ARM64 desenhada diretamente em framebuffer Linux de 32 bits, sem servidor X/Wayland, sem engine 3D e sem servidor HTTP próprio.
-- Render lógico 1200 × 540, ampliado para a tela 2400 × 1080 em paisagem. A rotação de 180° transforma também coordenadas de toque.
+- Render lógico 1200 × 540 em paisagem ou 540 × 1200 em retrato, ampliado para o framebuffer. Cada orientação transforma também coordenadas de toque.
 - Fontes Go, gráficos e ícones desenhados por código. Fundo de grade escura e verde neon inspirado no conceito aprovado.
 - Leitura de `/proc/stat`, `/proc/meminfo`, `/proc/uptime`, `statfs`, `/sys/class/net`, `/sys/class/thermal`, `/sys/class/power_supply`, tabela de sockets TCP. Sem consultas pesadas de processos a cada frame.
 

@@ -29,9 +29,10 @@ var cool = hex(0x72bdb0)
 var hubNames = []string{"MONITOR", "RELÓGIO", "REDE", "SAÚDE"}
 
 type prefsData struct {
-	Hub  int  `json:"hub"`
-	Flip bool `json:"flip"`
-	Eco  bool `json:"eco"`
+	Hub      int  `json:"hub"`
+	Flip     bool `json:"flip"`
+	Portrait bool `json:"portrait,omitempty"`
+	Eco      bool `json:"eco"`
 
 	Brightness    int  `json:"brightness"`
 	ClockControls bool `json:"-"`
@@ -394,7 +395,7 @@ func header(i *image.RGBA, m metrics, p prefsData, c locationConfig) {
 func footer(i *image.RGBA, p prefsData) {
 	line(i, 20, 469, 1180, 469, neon)
 	pill(i, 22, 481, 287, 46, neon, true)
-	text(i, 48, 510, "GIRAR TELA 180°", 18, "b", dark)
+	text(i, 48, 510, "ORIENTAÇÃO DA TELA", 18, "b", dark)
 	pill(i, 320, 481, 266, 46, neon, false)
 	text(i, 346, 510, "MODO ECONÔMICO", 18, "b", white)
 	pill(i, 597, 481, 277, 46, warn, false)
@@ -615,6 +616,8 @@ func healthHub(i *image.RGBA, m metrics, ssh bool) {
 		limit = fmt.Sprintf("%.0f%%", m.ChargeLimit)
 	}
 	text(i, 437, 352, limit, 28, "b", white)
+	text(i, 601, 322, "TENSÃO", 14, "m", cool)
+	text(i, 601, 352, batteryVolts(m), 24, "b", batteryColor(m))
 	text(i, 437, 378, "TEMPERATURA BATERIA", 14, "m", cool)
 	bt, bc := "--", neon
 	if m.BatteryTemp >= 0 {
@@ -627,7 +630,9 @@ func healthHub(i *image.RGBA, m metrics, ssh bool) {
 		}
 	}
 	text(i, 437, 402, bt, 24, "b", bc)
-	text(i, 437, 435, "STATUS  "+batteryState(m), 16, "m", label)
+	text(i, 601, 378, "CORRENTE", 14, "m", cool)
+	text(i, 601, 402, batteryAmps(m), 20, "b", white)
+	text(i, 437, 435, batteryState(m)+batteryWarning(m), 14, "m", batteryColor(m))
 	card2(i, 791, 126, 387, 328)
 	icon(i, "terminal", 808, 143, neon)
 	text(i, 861, 172, "SISTEMA", 27, "b", white)
@@ -644,6 +649,9 @@ func healthHub(i *image.RGBA, m metrics, ssh bool) {
 	text(i, 812, 433, s, 15, "m", neon)
 }
 func renderHub(m metrics, s state, p prefsData, c locationConfig, w weatherState, n netHistory, ssh bool) *image.RGBA {
+	if p.Portrait {
+		return renderPortrait(m, s, p, c, w, n, ssh)
+	}
 	i := image.NewRGBA(image.Rect(0, 0, W, H))
 	if p.Hub == 1 {
 		clockFull(i, m, c, w, ssh, p.ClockControls)

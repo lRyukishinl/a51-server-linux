@@ -1,5 +1,11 @@
 # Changelog
 
+## Melhorias posteriores à alpha
+
+- Três orientações com HUD retrato nativo, quatro telas adaptadas, mapeamento de toque e renderização parcial.
+- Tensão e corrente da bateria, com aviso auxiliar em descarga abaixo de 3,65 V independentemente do percentual do driver. Sem alterar a calibração.
+- 18 testes Go executados no A51, incluindo mapeamento de toque em retrato, regiões alteradas e alerta de tensão. Renderização real de 1080 × 2400 confirmada.
+
 ## v0.1.0-alpha — 2026-12-26
 
 Primeira versão experimental, somente código-fonte e documentação. Validada em um Galaxy A51 4G SM-A515F.

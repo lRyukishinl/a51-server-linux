@@ -15,6 +15,7 @@ import (
 
 func main() {
 	preview := flag.String("preview", "", "render sample PNG")
+	portraitPreview := flag.Bool("portrait", false, "render portrait preview")
 	previewHub := flag.Int("hub", 0, "preview hub: 0 monitor, 1 clock, 2 network, 3 health")
 	configure := flag.Bool("configure-city", false, "choose city and timezone")
 	flag.Parse()
@@ -26,7 +27,7 @@ func main() {
 		return
 	}
 	if *preview != "" {
-		m := metrics{CPU: 12.4, Used: 418 * 1048576, Total: 3572 * 1048576, DiskUsed: 520 * 1048576, DiskTotal: 109 * 1073741824, DiskAvailable: 102 * 1073741824, BatteryTemp: 36.1, ChargeLimit: 80, BatteryState: "PAUSADA", PowerKnown: true, ExternalPower: true, Signal: "-62 dBm", RXTotal: 230 << 20, TXTotal: 35 << 20, Available: 2890 << 20, MaxBrightness: 365, SwapTotal: 5.3 * 1073741824, Temp: 40, Battery: 80, IP: "192.0.2.10", If: "wlan0", Up: "00d 00h 23m", Cores: 8, Online: true, RX: 240000, TX: 127000}
+		m := metrics{CPU: 12.4, Used: 418 * 1048576, Total: 3572 * 1048576, DiskUsed: 520 * 1048576, DiskTotal: 109 * 1073741824, DiskAvailable: 102 * 1073741824, BatteryTemp: 36.1, BatteryVoltage: 4.1, BatteryCurrent: -120, BatteryCurrentValid: true, ChargeLimit: 80, BatteryState: "PAUSADA", PowerKnown: true, ExternalPower: true, Signal: "-62 dBm", RXTotal: 230 << 20, TXTotal: 35 << 20, Available: 2890 << 20, MaxBrightness: 365, SwapTotal: 5.3 * 1073741824, Temp: 40, Battery: 80, IP: "192.0.2.10", If: "wlan0", Up: "00d 00h 23m", Cores: 8, Online: true, RX: 240000, TX: 127000}
 		n := netHistory{}
 		for j := 0; j < 64; j++ {
 			m.History = append(m.History, 12+7*math.Sin(float64(j)*.4)+9*math.Sin(float64(j)*.13))
@@ -41,7 +42,7 @@ func main() {
 			panic(e)
 		}
 		defer f.Close()
-		if e = png.Encode(f, renderHub(m, state{}, prefsData{Hub: *previewHub}, loc, w, n, true)); e != nil {
+		if e = png.Encode(f, renderHub(m, state{}, prefsData{Hub: *previewHub, Portrait: *portraitPreview}, loc, w, n, true)); e != nil {
 			panic(e)
 		}
 		return
@@ -285,7 +286,7 @@ func main() {
 			}
 			if t.rotate {
 				s = state{}
-				p.Flip = !p.Flip
+				cycleOrientation(&p)
 				save()
 				redraw()
 				continue
@@ -298,7 +299,9 @@ func main() {
 				redraw()
 				continue
 			}
-			if p.Flip {
+			if p.Portrait {
+				t = portraitControlTap(t, s.confirm != "")
+			} else if p.Flip {
 				t.x = W - 1 - t.x
 				t.y = H - 1 - t.y
 			}
@@ -375,7 +378,7 @@ func main() {
 				continue
 			}
 			if t.x >= 22 && t.x < 309 {
-				p.Flip = !p.Flip
+				cycleOrientation(&p)
 				save()
 				redraw()
 				continue

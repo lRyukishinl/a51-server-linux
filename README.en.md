@@ -21,10 +21,10 @@ The dashboard renderings below use sample data.
 - Native ARM64 Linux, no Android running in the background.
 - SSH over USB and Wi-Fi; LAN firewall and always-on server configuration.
 - Optional Docker/Compose and PostgreSQL, validated with synthetic workloads.
-- Optional HUD with four landscape dashboard modes: monitor, full-screen clock, network and health. CPU/RAM history, disk, network, SSH, temperatures, battery, uptime and zRAM.
-- Touch controls, 180° rotation, brightness, persistent settings, confirmed shutdown/reboot.
+- Optional HUD with four dashboard modes: monitor, full-screen clock, network and health. CPU/RAM history, disk, network, SSH, temperatures, battery, uptime and zRAM.
+- Touch controls, two landscape orientations and portrait, brightness, persistent settings, confirmed shutdown/reboot.
 - Automatic display sleep on external power loss, temporary 30-second battery preview, restore the previous display preference when power returns.
-- Optional 80% battery charge limit, depending on the device driver.
+- Optional 80% battery charge limit, depending on the device driver. Battery voltage/current and an advisory low-voltage warning do not replace SOC validation.
 - Incremental framebuffer refresh, cached clock digits and automatic recovery if the boot console overwrites the HUD.
 
 | Clock | Health |
@@ -61,3 +61,7 @@ This repository distributes **source and documentation only**. No proprietary fi
 **Security note:** the downstream 4.14 kernel is old and no longer supported upstream. Testing was performed on a local network; users are free to choose their workloads and deployment environment. For external access, consider kernel security, network isolation, firewall rules, authentication, backups and workload reliability. See [SECURITY.md](SECURITY.md).
 
 Original code/documentation are [MIT](LICENSE), with upstream patch helpers under their respective GPL licenses ([notices](THIRD_PARTY_NOTICES.md)). Thanks to postmarketOS/Nura, Alpine Linux, TWRP, the A51 port contributors, Go, and Open-Meteo.
+
+**Portrait mode (sample data):**
+
+![Four portrait dashboards](docs/screenshots/portrait.png)

@@ -32,12 +32,12 @@ As renderizações dos quatro modos mais abaixo usam dados de exemplo, para faci
 
 - **Linux nativo:** inicialização direta no Linux ARM64, sem Android em segundo plano.
 - **Servidor local:** SSH via USB e Wi-Fi, firewall IPv4/IPv6 e serviço de permanência ativa; Docker, Compose e PostgreSQL opcionais.
-- **HUD leve e opcional:** interface horizontal renderizada diretamente no framebuffer, quatro painéis, gráficos de CPU/RAM e RX/TX.
+- **HUD leve e opcional:** interface em paisagem ou retrato renderizada diretamente no framebuffer, quatro painéis, gráficos de CPU/RAM e RX/TX.
 - **Monitoramento:** RAM disponível, disco, IP, tráfego, uptime, temperatura da CPU e da bateria, carga, SSH e zRAM.
 - **Relógio de mesa:** hora, data, previsão da cidade configurável e resumo do sistema; sem GPS.
-- **Controle local:** brilho, giro de 180°, quatro painéis, reiniciar/desligar com confirmação, preferências persistentes.
+- **Controle local:** brilho, três orientações (paisagem nos dois sentidos e retrato), quatro painéis, reiniciar/desligar com confirmação, preferências persistentes.
 - **Economia inteligente:** apaga a tela ao perder alimentação externa, sem suspender o servidor; permite consulta temporária por 30 segundos na bateria. Quando a energia retorna, restaura a preferência anterior.
-- **Carga protegida:** limite opcional de 80% quando o driver do aparelho suporta; o HUD distingue alimentação externa de carregamento da bateria.
+- **Carga protegida:** tensão e corrente, aviso independente de tensão baixa em descarga; limite opcional de 80% quando o driver do aparelho suporta; o HUD distingue alimentação externa de carregamento da bateria.
 - **Otimizações:** renderização incremental, cache do relógio, recuperação do framebuffer após o console iniciar, liberação de memória no modo econômico.
 
 ## Quatro painéis
@@ -49,6 +49,10 @@ Renderizações do código com **dados ilustrativos**, não informações privad
 | ![Monitor](docs/screenshots/monitor.png) | ![Relógio](docs/screenshots/clock.png) |
 | **Rede:** tráfego, sinal e total por interface | **Saúde:** temperaturas, carga e recursos |
 | ![Rede](docs/screenshots/network.png) | ![Saúde](docs/screenshots/health.png) |
+
+**Modo retrato (dados ilustrativos):**
+
+![Quatro painéis em retrato](docs/screenshots/portrait.png)
 
 ## Métricas reais
 

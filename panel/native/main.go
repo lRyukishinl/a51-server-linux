@@ -183,6 +183,8 @@ type metrics struct {
 	RXTotal, TXTotal                                                                  float64
 	BatteryState, Signal                                                              string
 	PowerKnown, ExternalPower                                                         bool
+	BatteryVoltage, BatteryCurrent                                                    float64
+	BatteryCurrentValid                                                               bool
 	MaxBrightness                                                                     int
 	IP, If, Up                                                                        string
 	Cores                                                                             int
@@ -200,7 +202,7 @@ type collector struct {
 }
 
 func (c *collector) sample() metrics {
-	m := metrics{Cores: runtime.NumCPU(), Temp: -1, Battery: -1, BatteryTemp: -1, ChargeLimit: -1, Signal: "--", MaxBrightness: int(num("/sys/class/backlight/panel/max_brightness"))}
+	m := metrics{Cores: runtime.NumCPU(), Temp: -1, Battery: -1, BatteryTemp: -1, ChargeLimit: -1, BatteryVoltage: -1, Signal: "--", MaxBrightness: int(num("/sys/class/backlight/panel/max_brightness"))}
 	now := time.Now()
 	if !c.lastTime.IsZero() && now.Sub(c.lastTime) > 12*time.Second {
 		c.hist, c.ramHist = nil, nil
@@ -296,6 +298,13 @@ func (c *collector) sample() metrics {
 	m.PowerKnown, m.ExternalPower = supply.known, supply.external
 	if v, e := strconv.ParseFloat(read(battery+"capacity"), 64); e == nil && v >= 0 && v <= 100 {
 		m.Battery = v
+	}
+	if v, e := strconv.ParseFloat(read(battery+"voltage_now"), 64); e == nil && v >= 2500000 && v <= 5000000 {
+		m.BatteryVoltage = v / 1000000
+	}
+	if v, e := strconv.ParseFloat(read(battery+"batt_current_ua_avg"), 64); e == nil && v >= -10000000 && v <= 10000000 {
+		m.BatteryCurrent = v / 1000
+		m.BatteryCurrentValid = true
 	}
 	if v, e := strconv.ParseFloat(read(battery+"temp"), 64); e == nil && v >= -300 && v <= 1000 {
 		m.BatteryTemp = v / 10
@@ -488,9 +497,10 @@ func renderRegions(previous, current *image.RGBA) []image.Rectangle {
 		return []image.Rectangle{current.Bounds()}
 	}
 	var regions []image.Rectangle
-	for y := 0; y < H; y += 30 {
-		for x := 0; x < W; x += 60 {
-			r := image.Rect(x, y, min(x+60, W), min(y+30, H))
+	bounds := current.Bounds()
+	for y := bounds.Min.Y; y < bounds.Max.Y; y += 30 {
+		for x := bounds.Min.X; x < bounds.Max.X; x += 60 {
+			r := image.Rect(x, y, min(x+60, bounds.Max.X), min(y+30, bounds.Max.Y))
 			for row := r.Min.Y; row < r.Max.Y; row++ {
 				a, b := previous.PixOffset(r.Min.X, row), current.PixOffset(r.Min.X, row)
 				width := r.Dx() * 4
@@ -505,6 +515,10 @@ func renderRegions(previous, current *image.RGBA) []image.Rectangle {
 }
 func divCeil(a, b int) int { return (a + b - 1) / b }
 func (b *frame) paintRegion(im *image.RGBA, flip bool, r image.Rectangle) {
+	if im.Bounds().Dx() == H && im.Bounds().Dy() == W {
+		b.paintPortraitRegion(im, r)
+		return
+	}
 	v := b.v
 	pw, ph := int(v.Xres), int(v.Yres)
 	pages := max(1, min(2, int(v.Yvirt)/ph))
@@ -570,15 +584,14 @@ func (b *frame) framebufferMatches(im *image.RGBA, flip bool) bool {
 	// A sparse grid detects console clears at negligible cost; use a smaller
 	// stride on simulated framebuffers to retain coverage in tests.
 	sy, sx := max(1, ph/40), max(1, pw/24)
+	portrait := im.Bounds().Dx() == H && im.Bounds().Dy() == W
 	for py := 0; py < ph; py += sy {
-		x := py * W / ph
-		if flip {
-			x = W - 1 - x
-		}
 		for px := 0; px < pw; px += sx {
-			y := (pw - 1 - px) * H / pw
-			if flip {
-				y = H - 1 - y
+			x, y := py*W/ph, (pw-1-px)*H/pw
+			if portrait {
+				x, y = px*H/pw, py*W/ph
+			} else if flip {
+				x, y = W-1-x, H-1-y
 			}
 			p := im.PixOffset(x, y)
 			want := uint32(im.Pix[p])<<v.Red.Offset | uint32(im.Pix[p+1])<<v.Green.Offset | uint32(im.Pix[p+2])<<v.Blue.Offset

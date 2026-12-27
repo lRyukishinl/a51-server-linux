@@ -1,5 +1,7 @@
 # A51 Server Linux
 
+**Windows companion:** [A51 Server Manager](https://github.com/lRyukishinl/a51-server-manager) — SSH/SFTP dashboard, guided connection and private VPN support.
+
 [Português](README.md) · [Installation & usage guide (Portuguese)](docs/quick-start.md) · [Native build notes](docs/build-native.md)
 
 **Give a retired Samsung Galaxy A51 a second life as a native ARM64 Linux home server.** Experimental v0.1.0-alpha, tested on only the SM-A515F (Galaxy A51 4G, Exynos 9611, 4 GB/128 GB). Built on postmarketOS/Nura, Alpine Linux and OpenRC, with a lightweight Go framebuffer dashboard.

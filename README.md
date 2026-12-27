@@ -1,5 +1,7 @@
 <div align="center">
 
+**Gerenciador Windows:** [A51 Server Manager](https://github.com/lRyukishinl/a51-server-manager) — administração via SSH/SFTP, assistente de conexão, telemetria e acesso por VPN privada.
+
 # A51 Server Linux
 
 **Dê uma segunda vida ao seu Samsung Galaxy A51 como servidor Linux ARM64.**
